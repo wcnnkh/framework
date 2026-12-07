@@ -23,12 +23,12 @@ import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.convert.strings.StringFormat;
 import run.soeasy.framework.core.convert.support.SystemConversionService;
 import run.soeasy.framework.core.domain.KeyValue;
-import run.soeasy.framework.core.join.Joiner;
 import run.soeasy.framework.core.mapping.property.MapMapping;
 import run.soeasy.framework.core.mapping.property.Property;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapper;
 import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.strings.Joiner;
 import run.soeasy.framework.core.type.ResolvableType;
 
 /**

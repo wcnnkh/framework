@@ -11,7 +11,7 @@ import java.security.cert.Certificate;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.comparator.Comparison;
-import run.soeasy.framework.core.function.ThrowingConsumer;
+import run.soeasy.framework.core.function.Handler;
 import run.soeasy.framework.io.IOUtils;
 import run.soeasy.framework.io.buffer.BufferReader;
 import run.soeasy.framework.io.buffer.BufferWriter;
@@ -42,9 +42,9 @@ public class SignatureEncoder extends AlgorithmEncoder<Signature> {
 	 * @param verifyAlgorithmInitializer 签名验证初始化器（如设置公钥：{@link Signature#initVerify(PublicKey)}）
 	 */
 	public SignatureEncoder(@NonNull AlgorithmFactory<? extends Signature> encodeAlgorithmFactory,
-			@NonNull ThrowingConsumer<? super Signature, ? extends GeneralSecurityException> encodeAlgorithmInitializer,
+			@NonNull Handler<? super Signature, ? extends GeneralSecurityException> encodeAlgorithmInitializer,
 			@NonNull AlgorithmFactory<? extends Signature> verifyAlgorithmFactory,
-			@NonNull ThrowingConsumer<? super Signature, ? extends GeneralSecurityException> verifyAlgorithmInitializer) {
+			@NonNull Handler<? super Signature, ? extends GeneralSecurityException> verifyAlgorithmInitializer) {
 		super(encodeAlgorithmFactory, encodeAlgorithmInitializer, verifyAlgorithmFactory, verifyAlgorithmInitializer);
 	}
 
@@ -56,8 +56,8 @@ public class SignatureEncoder extends AlgorithmEncoder<Signature> {
 	 * @param verifyAlgorithmInitializer 签名验证初始化器（如公钥初始化）
 	 */
 	public SignatureEncoder(@NonNull AlgorithmFactory<? extends Signature> algorithmFactory,
-			@NonNull ThrowingConsumer<? super Signature, ? extends GeneralSecurityException> encodeAlgorithmInitializer,
-			@NonNull ThrowingConsumer<? super Signature, ? extends GeneralSecurityException> verifyAlgorithmInitializer) {
+			@NonNull Handler<? super Signature, ? extends GeneralSecurityException> encodeAlgorithmInitializer,
+			@NonNull Handler<? super Signature, ? extends GeneralSecurityException> verifyAlgorithmInitializer) {
 		this(algorithmFactory, encodeAlgorithmInitializer, algorithmFactory, verifyAlgorithmInitializer);
 	}
 

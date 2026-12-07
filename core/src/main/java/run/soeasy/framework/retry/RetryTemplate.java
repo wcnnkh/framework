@@ -5,7 +5,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.exchange.Promise;
 import run.soeasy.framework.core.exchange.Trace;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 
 @RequiredArgsConstructor
 @Getter
@@ -15,7 +15,7 @@ public class RetryTemplate implements RetryExecutor {
 
 	@Override
 	public <T, E extends Throwable> Trace<T> submit(
-			@NonNull ThrowingFunction<? super RetryContext, ? extends T, ? extends E> retryFunction) {
+			@NonNull Chain<? super RetryContext, ? extends T, ? extends E> retryFunction) {
 		RetryContext retryContext = retryPolicy.open(RetrySynchronizationManager.getContext());
 		RetrySynchronizationManager.register(retryContext);
 		Promise<T> promise = new Promise<>();

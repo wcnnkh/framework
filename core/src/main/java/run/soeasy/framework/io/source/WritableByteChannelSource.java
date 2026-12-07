@@ -8,7 +8,7 @@ import java.nio.channels.ReadableByteChannel;
 import java.nio.channels.WritableByteChannel;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.io.IOUtils;
 import run.soeasy.framework.io.buffer.BufferReader;
 
@@ -24,7 +24,7 @@ import run.soeasy.framework.io.buffer.BufferReader;
  * <ul>
  *   <li>将 {@link WritableByteChannel} 的获取逻辑与消费逻辑解耦，支持延迟打开和自动关闭</li>
  *   <li>提供从 {@link ByteBuffer}、{@link BufferReader} 或 {@link ReadableByteChannelSource} 写入数据的便捷方法</li>
- *   <li>支持通过 {@link #encode(ThrowingFunction)} 将字节通道编码为字符写者源</li>
+ *   <li>支持通过 {@link #encode(Chain)} 将字节通道编码为字符写者源</li>
  * </ul>
  *
  * <p>
@@ -144,7 +144,7 @@ public interface WritableByteChannelSource<C extends WritableByteChannel> {
      * @return 编码后的写者源
      */
     default <W extends Writer> WriterSource<W> encode(
-            @NonNull ThrowingFunction<? super C, ? extends W, ? extends IOException> mapper) {
+            @NonNull Chain<? super C, ? extends W, ? extends IOException> mapper) {
         return () -> mapper.apply(writableChannel());
     }
 

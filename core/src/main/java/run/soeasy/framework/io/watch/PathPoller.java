@@ -7,20 +7,21 @@ import java.nio.file.StandardWatchEventKinds;
 import java.nio.file.WatchEvent;
 import java.nio.file.WatchKey;
 import java.nio.file.WatchService;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.exchange.ChangeEvent;
 import run.soeasy.framework.core.exchange.ChangeType;
 import run.soeasy.framework.core.exchange.Publisher;
 import run.soeasy.framework.core.exchange.Signal;
+import run.soeasy.framework.core.logging.Logger;
+import run.soeasy.framework.core.logging.LoggerManager;
 import run.soeasy.framework.core.streaming.Streamable;
 import run.soeasy.framework.io.source.PathSource;
 
 /**
- * 路径资源轮询器，基于JDK {@link WatchService} 实现文件系统事件驱动监控，同时继承 {@link LastModifiedPoller}
- * 提供定期轮询兜底能力，专为 {@link PathSource}（文件/目录资源）实现创建、删除、修改事件的捕获、转换与发布。
+ * 路径资源轮询器，基于JDK {@link WatchService} 实现文件系统事件驱动监控，同时继承
+ * {@link LastModifiedPoller} 提供定期轮询兜底能力，专为
+ * {@link PathSource}（文件/目录资源）实现创建、删除、修改事件的捕获、转换与发布。
  * 
  * <h3>核心特性</h3>
  * <ul>
@@ -48,7 +49,7 @@ import run.soeasy.framework.io.source.PathSource;
  * @see WatchKeyRegistry
  */
 public class PathPoller<T extends PathSource> extends LastModifiedPoller<T> {
-	private final static Logger LOGGER = Logger.getLogger(PathPoller.class.getName());
+	private static final Logger LOGGER = LoggerManager.getInstance().getLogger(PathPoller.class);
 
 	/**
 	 * 可被WatchService监控的目录路径（WatchService仅支持监控目录，文件需关联其父目录）。
@@ -192,8 +193,7 @@ public class PathPoller<T extends PathSource> extends LastModifiedPoller<T> {
 			return watchableDir.register(watchService, StandardWatchEventKinds.ENTRY_CREATE,
 					StandardWatchEventKinds.ENTRY_DELETE, StandardWatchEventKinds.ENTRY_MODIFY);
 		} catch (IOException e) {
-			LOGGER.log(Level.WARNING, e,
-					() -> "Failed to register watch for resource:" + getResource());
+			LOGGER.warn(e, "Failed to register watch for resource:{}", getResource());
 			return null;
 		}
 	}

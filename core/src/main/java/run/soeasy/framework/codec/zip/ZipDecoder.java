@@ -12,7 +12,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.codec.io.BinaryDecoder;
 import run.soeasy.framework.codec.io.BinaryEncoder;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.io.IOUtils;
 import run.soeasy.framework.io.buffer.StreamByteBufferTransporter;
 
@@ -39,7 +39,7 @@ public class ZipDecoder implements BinaryDecoder, StreamByteBufferTransporter {
 	public static final ZipDecoder UTF_8 = new ZipDecoder(StandardCharsets.UTF_8);
 
 	@NonNull
-	private final ThrowingFunction<? super InputStream, ? extends ZipInputStream, ? extends IOException> mapper;
+	private final Chain<? super InputStream, ? extends ZipInputStream, ? extends IOException> mapper;
 
 	private ZipDecoder() {
 		this(ZipInputStream::new);

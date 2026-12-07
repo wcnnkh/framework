@@ -9,7 +9,7 @@ import javax.crypto.Cipher;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 
 /**
  * 基于KeyFactory的Cipher初始化器，实现{@link CipherInitializer}接口，
@@ -38,13 +38,13 @@ public class UsingKeyFactoryCipherInitializer<K extends Key, F extends KeyFactor
      * 用于从Cipher实例获取KeyFactory的函数，负责KeyFactory的实例化逻辑
      */
 	@NonNull
-	private final ThrowingFunction<? super Cipher, ? extends F, ? extends E> keyFactorySpi;
+	private final Chain<? super Cipher, ? extends F, ? extends E> keyFactorySpi;
 
     /**
      * 用于从KeyFactory生成密钥（Key）的函数，负责密钥的生成逻辑
      */
 	@NonNull
-	private final ThrowingFunction<? super F, ? extends K, ? extends E> keySpi;
+	private final Chain<? super F, ? extends K, ? extends E> keySpi;
 
     /**
      * 用于使用生成的密钥初始化Cipher的处理器，封装密钥与Cipher的绑定逻辑

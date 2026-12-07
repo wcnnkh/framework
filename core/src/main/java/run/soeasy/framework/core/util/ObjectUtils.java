@@ -1,12 +1,11 @@
 package run.soeasy.framework.core.util;
 
 import java.util.Arrays;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.collection.ArrayUtils;
 import run.soeasy.framework.core.collection.CollectionUtils;
+import run.soeasy.framework.core.logging.LoggerManager;
 
 /**
  * 对象工具类，提供对象操作的通用静态方法，包括对象相等性比较、哈希计算、
@@ -35,8 +34,6 @@ import run.soeasy.framework.core.collection.CollectionUtils;
  */
 @UtilityClass
 public class ObjectUtils {
-	private static Logger logger = Logger.getLogger(ObjectUtils.class.getName());
-
 	/**
 	 * 空对象数组常量，用于避免重复创建空数组实例。
 	 */
@@ -212,7 +209,7 @@ public class ObjectUtils {
 			try {
 				autoCloseable.close();
 			} catch (final Throwable e) {
-				logger.log(Level.FINEST, e, () -> autoCloseable.toString());
+				LoggerManager.trace(ObjectUtils.class, e, autoCloseable.toString());
 			}
 		}
 	}

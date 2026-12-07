@@ -2,8 +2,6 @@ package run.soeasy.framework.core.exchange;
 
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import lombok.NonNull;
 
@@ -34,7 +32,6 @@ import lombok.NonNull;
  * @see ListenableChannel
  */
 public class DisposableDispatcher<T> extends AbstractChannel<T> implements ListenableChannel<T> {
-	private static Logger logger = Logger.getLogger(DisposableDispatcher.class.getName());
 	/** 监听器注册表，使用队列容器确保FIFO顺序处理 */
 	private final CollectionContainer<Listener<T>, Queue<Listener<T>>> registry = new CollectionContainer<>(
 			new ConcurrentLinkedQueue<>());
@@ -78,8 +75,6 @@ public class DisposableDispatcher<T> extends AbstractChannel<T> implements Liste
 	 * @param e        抛出的异常
 	 */
 	protected void handleError(Listener<? super T> listener, T resource, Throwable e) {
-		logger.log(Level.SEVERE, e,
-				() -> "Error occurred while processing listener " + listener + " with resource " + resource);
 	}
 
 	/**

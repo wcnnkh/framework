@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.concurrent.locks.NoOpLock;
-import run.soeasy.framework.core.function.ThrowingSupplier;
+import run.soeasy.framework.core.function.Source;
 import run.soeasy.framework.core.streaming.Streamable;
 import run.soeasy.framework.core.util.ObjectUtils;
 
@@ -22,7 +22,7 @@ import run.soeasy.framework.core.util.ObjectUtils;
  * <p>
  * 该类通过读写锁机制保护内部容器，实现线程安全的读写操作。 读取操作返回容器内容的副本，确保读取操作的线程安全性。 写入操作使用写锁保证互斥性。
  * <p>
- * 容器采用延迟初始化策略，首次写入时通过{@link ThrowingSupplier}创建容器实例。
+ * 容器采用延迟初始化策略，首次写入时通过{@link Source}创建容器实例。
  *
  * @param <C> 容器类型
  * @param <X> 容器初始化可能抛出的异常类型
@@ -39,7 +39,7 @@ public class LockableContainer<C, X extends Exception> implements ReadWriteLock 
 	 * 容器数据源，用于延迟初始化容器
 	 */
 	@NonNull
-	private final ThrowingSupplier<? extends C, ? extends X> containerSource;
+	private final Source<? extends C, ? extends X> containerSource;
 
 	/**
 	 * 读写锁的实现
@@ -51,7 +51,7 @@ public class LockableContainer<C, X extends Exception> implements ReadWriteLock 
 	 * 
 	 * @param containerSource 容器数据源，不能为null
 	 */
-	public LockableContainer(@NonNull ThrowingSupplier<? extends C, ? extends X> containerSource) {
+	public LockableContainer(@NonNull Source<? extends C, ? extends X> containerSource) {
 		this.containerSource = containerSource;
 	}
 

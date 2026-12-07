@@ -13,7 +13,7 @@ import lombok.NonNull;
 import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.collection.ArrayUtils;
 import run.soeasy.framework.core.comparator.ExecutableMatchComparator;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.core.streaming.Streamable;
 
 /**
@@ -82,7 +82,7 @@ public class ReflectionUtils {
 	 * @return 类成员加载器，包含查找结果
 	 */
 	public static <T> ClassMembersLoader<T> find(@NonNull Class<?> clazz,
-			@NonNull ThrowingFunction<? super Class<?>, ? extends T, ? extends ReflectiveOperationException> finder) {
+			@NonNull Chain<? super Class<?>, ? extends T, ? extends ReflectiveOperationException> finder) {
 		return search(clazz, (e) -> {
 			T element = finder.apply(e);
 			return element == null ? Streamable.empty() : Streamable.singleton(element);
@@ -294,7 +294,7 @@ public class ReflectionUtils {
 	 * @return 成员加载器
 	 */
 	public static <T> ClassMembersLoader<T> getMembers(@NonNull Class<?> clazz,
-			@NonNull ThrowingFunction<? super Class<?>, ? extends T[], ? extends ReflectiveOperationException> loader) {
+			@NonNull Chain<? super Class<?>, ? extends T[], ? extends ReflectiveOperationException> loader) {
 		return search(clazz, (e) -> {
 			T[] array = loader.apply(e);
 			return ArrayUtils.isEmpty(array) ? Streamable.empty() : Streamable.array(array);
@@ -571,7 +571,7 @@ public class ReflectionUtils {
 	 * @return 类成员加载器
 	 */
 	public static <T> ClassMembersLoader<T> search(@NonNull Class<?> clazz,
-			@NonNull ThrowingFunction<? super Class<?>, ? extends Streamable<T>, ? extends ReflectiveOperationException> searcher) {
+			@NonNull Chain<? super Class<?>, ? extends Streamable<T>, ? extends ReflectiveOperationException> searcher) {
 		return new ClassMembersLoader<>(clazz, (c) -> {
 			try {
 				return searcher.apply(c);
@@ -604,48 +604,44 @@ public class ReflectionUtils {
 	/**
 	 * 反射创建类实例的工具方法，支持根据入参自动匹配最适配的构造器
 	 * <p>
-	 * 核心特性：
-	 * 1. 自动推导入参类型（null 入参默认按 Object.class 处理）；
-	 * 2. 筛选与入参个数匹配的构造器；
-	 * 3. 通过 {@link ExecutableMatchComparator} 对构造器进行适配度排序，优先选择最匹配的构造器（如精确类型匹配优于父类类型匹配）；
+	 * 核心特性： 1. 自动推导入参类型（null 入参默认按 Object.class 处理）； 2. 筛选与入参个数匹配的构造器； 3. 通过
+	 * {@link ExecutableMatchComparator} 对构造器进行适配度排序，优先选择最匹配的构造器（如精确类型匹配优于父类类型匹配）；
 	 * 4. 支持访问私有构造器（依赖 {@link #getDeclaredConstructors(Class)} 方法的访问权限处理）。
 	 *
-	 * @param <T>          目标实例类型泛型，与传入的 instanceClass 类型一致
+	 * @param <T>           目标实例类型泛型，与传入的 instanceClass 类型一致
 	 * @param instanceClass 目标实例的 Class 对象（不可为 null，若为 null 会导致反射操作异常）
-	 * @param args         构造器入参（可变参数，支持 null 值，无参时传入空数组或不传入）
+	 * @param args          构造器入参（可变参数，支持 null 值，无参时传入空数组或不传入）
 	 * @return 通过匹配的构造器创建的目标类实例（非 null，创建失败会抛出异常）
 	 * @throws IllegalArgumentException 当未找到匹配的构造器（入参个数/类型不匹配）时抛出
-	 * @throws RuntimeException          包装反射创建实例过程中的异常（如 InstantiationException、IllegalAccessException、InvocationTargetException 等）
+	 * @throws RuntimeException         包装反射创建实例过程中的异常（如
+	 *                                  InstantiationException、IllegalAccessException、InvocationTargetException
+	 *                                  等）
 	 * @see ExecutableMatchComparator 构造器适配度比较器，定义了类型匹配的优先级规则
 	 * @see #getDeclaredConstructors(Class) 获取类的所有声明构造器（含私有）的辅助方法
 	 * @see Constructor#newInstance(Object...) 反射创建实例的底层方法
 	 */
 	@SuppressWarnings("unchecked")
 	public static <T> T newInstance(@NonNull Class<T> instanceClass, Object... args) {
-	    // 推导入参对应的 Class 类型数组（null 入参按 Object.class 处理，避免空指针）
-	    Class<?>[] parameterTypes = new Class<?>[args.length];
-	    for (int i = 0; i < parameterTypes.length; i++) {
-	        Object arg = args[i];
-	        parameterTypes[i] = arg == null ? Object.class : arg.getClass();
-	    }
+		// 推导入参对应的 Class 类型数组（null 入参按 Object.class 处理，避免空指针）
+		Class<?>[] parameterTypes = new Class<?>[args.length];
+		for (int i = 0; i < parameterTypes.length; i++) {
+			Object arg = args[i];
+			parameterTypes[i] = arg == null ? Object.class : arg.getClass();
+		}
 
-	    // 筛选：1. 入参个数匹配 2. 按适配度排序 3. 取最优匹配的构造器
-	    Constructor<?> constructor = getDeclaredConstructors(instanceClass)
-	            .filter((e) -> e.getParameterCount() == args.length)
-	            .sorted(new ExecutableMatchComparator<>(parameterTypes))
-	            .findFirst().orElse(null);
+		// 筛选：1. 入参个数匹配 2. 按适配度排序 3. 取最优匹配的构造器
+		Constructor<?> constructor = getDeclaredConstructors(instanceClass)
+				.filter((e) -> e.getParameterCount() == args.length)
+				.sorted(new ExecutableMatchComparator<>(parameterTypes)).findFirst().orElse(null);
 
-	    // 未找到匹配构造器，抛出参数不匹配异常
-	    if (constructor == null) {
-	        throw new IllegalArgumentException(
-	                String.format("类 [%s] 未找到与入参匹配的构造器，入参个数：%d，入参类型：%s",
-	                        instanceClass.getName(),
-	                        args.length,
-	                        Stream.of(parameterTypes).map(Class::getName).collect(Collectors.toList()))
-	        );
-	    }
+		// 未找到匹配构造器，抛出参数不匹配异常
+		if (constructor == null) {
+			throw new IllegalArgumentException(
+					String.format("类 [%s] 未找到与入参匹配的构造器，入参个数：%d，入参类型：%s", instanceClass.getName(), args.length,
+							Stream.of(parameterTypes).map(Class::getName).collect(Collectors.toList())));
+		}
 
-	    // 调用构造器创建实例（底层会处理访问权限、入参注入等逻辑）
-	    return (T) newInstance(constructor, args);
+		// 调用构造器创建实例（底层会处理访问权限、入参注入等逻辑）
+		return (T) newInstance(constructor, args);
 	}
 }

@@ -17,13 +17,12 @@ import java.nio.CharBuffer;
 import java.util.Arrays;
 import java.util.function.BiConsumer;
 import java.util.function.IntFunction;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import java.util.stream.Stream;
 
 import lombok.NonNull;
 import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.collection.CollectionUtils;
+import run.soeasy.framework.core.logging.LoggerManager;
 import run.soeasy.framework.core.page.OffsetConsumer;
 import run.soeasy.framework.core.page.OffsetCopier;
 import run.soeasy.framework.io.buffer.BufferConsumer;
@@ -85,10 +84,6 @@ public final class IOUtils {
 	 * 空输入流单例（内容为空的 ByteArrayInputStream），单例模式避免重复创建
 	 */
 	private static final InputStream EMPTY_INPUT_STREAM = new ByteArrayInputStream(EMPTY_CONTENT);
-	/**
-	 * 日志记录器，用于记录静默关闭资源时的异常（FINEST 级别，不影响正常流程）
-	 */
-	private static final Logger logger = Logger.getLogger(IOUtils.class.getName());
 
 	/**
 	 * 批量关闭可关闭资源，遇到异常立即抛出，自动忽略 null 资源。
@@ -123,7 +118,7 @@ public final class IOUtils {
 			try {
 				closeable.close();
 			} catch (final IOException e) {
-				logger.log(Level.FINEST, e, () -> "关闭资源时发生静默异常: " + closeable);
+				LoggerManager.trace(IOUtils.class, e, "关闭资源时发生静默异常: " + closeable);
 			}
 		}
 	}
@@ -215,8 +210,8 @@ public final class IOUtils {
 	 * @param delimiter 分隔符（不可为 null），如 "\n"、"," 等
 	 * @return 分割后的 CharSequence 流（非 null），每个元素为分隔符分隔的文本片段
 	 */
-	public static Stream<CharSequence> split(@NonNull BufferReader<? super CharBuffer, ? extends Throwable> reader, @NonNull CharBuffer buffer,
-			@NonNull CharSequence delimiter) {
+	public static Stream<CharSequence> split(@NonNull BufferReader<? super CharBuffer, ? extends Throwable> reader,
+			@NonNull CharBuffer buffer, @NonNull CharSequence delimiter) {
 		SplitReadableIterator iterator = new SplitReadableIterator(reader, buffer, delimiter);
 		return CollectionUtils.unknownSizeStream(iterator);
 	}
@@ -231,7 +226,8 @@ public final class IOUtils {
 	 * @param delimiter 分隔符（不可为 null）
 	 * @return 分割后的 CharSequence 流（非 null）
 	 */
-	public static Stream<CharSequence> split(BufferReader<? super CharBuffer, ? extends Throwable> reader, CharSequence delimiter) {
+	public static Stream<CharSequence> split(BufferReader<? super CharBuffer, ? extends Throwable> reader,
+			CharSequence delimiter) {
 		return split(reader, CharBuffer.allocate(Text.DEFAULT_CHAR_BUFFER_SIZE), delimiter);
 	}
 

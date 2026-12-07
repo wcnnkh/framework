@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import run.soeasy.framework.codec.io.BinaryEncoder;
 import run.soeasy.framework.core.comparator.Comparison;
-import run.soeasy.framework.core.function.ThrowingConsumer;
+import run.soeasy.framework.core.function.Handler;
 
 /**
  * 基于安全算法的签名器抽象类，继承自{@link AlgorithmCoder}，整合了签名生成（编码）与签名验证功能，
@@ -52,9 +52,9 @@ public abstract class AlgorithmEncoder<T> extends AlgorithmCoder<T> implements B
 	 * @param verifyAlgorithmInitializer 签名验证算法初始化器（如设置公钥、验证参数等）
 	 */
 	public AlgorithmEncoder(@NonNull AlgorithmFactory<? extends T> encodeAlgorithmFactory,
-			@NonNull ThrowingConsumer<? super T, ? extends GeneralSecurityException> encodeAlgorithmInitializer,
+			@NonNull Handler<? super T, ? extends GeneralSecurityException> encodeAlgorithmInitializer,
 			@NonNull AlgorithmFactory<? extends T> verifyAlgorithmFactory,
-			@NonNull ThrowingConsumer<? super T, ? extends GeneralSecurityException> verifyAlgorithmInitializer) {
+			@NonNull Handler<? super T, ? extends GeneralSecurityException> verifyAlgorithmInitializer) {
 		this(new ConfigurableAlgorithmFactory<>(encodeAlgorithmFactory, encodeAlgorithmInitializer),
 				new ConfigurableAlgorithmFactory<>(verifyAlgorithmFactory, verifyAlgorithmInitializer));
 	}

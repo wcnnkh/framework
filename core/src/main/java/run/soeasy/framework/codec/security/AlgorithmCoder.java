@@ -8,7 +8,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.codec.io.BinaryCoder;
-import run.soeasy.framework.core.function.ThrowingConsumer;
+import run.soeasy.framework.core.function.Handler;
 import run.soeasy.framework.io.buffer.BufferReader;
 import run.soeasy.framework.io.buffer.BufferWriter;
 import run.soeasy.framework.io.buffer.ByteBufferTransporter;
@@ -42,7 +42,7 @@ public abstract class AlgorithmCoder<T> implements BinaryCoder {
 	 * @param algorithmInitializer 算法初始化器，用于对算法实例进行额外配置（如设置密钥、模式等）
 	 */
 	public AlgorithmCoder(AlgorithmFactory<? extends T> algorithmFactory,
-			@NonNull ThrowingConsumer<? super T, ? extends GeneralSecurityException> algorithmInitializer) {
+			@NonNull Handler<? super T, ? extends GeneralSecurityException> algorithmInitializer) {
 		this(new ConfigurableAlgorithmFactory<>(algorithmFactory, algorithmInitializer));
 	}
 

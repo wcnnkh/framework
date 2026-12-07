@@ -259,11 +259,12 @@ public interface Signal {
 		return new CompositeSignals<>(compositePattern, elements);
 	}
 
+	@SuppressWarnings("unchecked")
 	public static <V> Stage<V> failure() {
-		return new Option<V>();
+		return (Stage<V>) Done.FAILURE;
 	}
 
-	public static <V> Promise<V> failure(@NonNull Throwable cause) {
+	public static <V> Trace<V> failure(@NonNull Throwable cause) {
 		Promise<V> promise = new Promise<V>();
 		promise.completeExceptionally(cause);
 		return promise;
@@ -287,12 +288,13 @@ public interface Signal {
 	 * @param <V>
 	 * @return
 	 */
+	@SuppressWarnings("unchecked")
 	public static <V> Stage<V> success() {
-		return success(null);
+		return (Stage<V>) Done.SUCCESS;
 	}
 
-	public static <V> Stage<V> success(V result) {
-		return new Option<V>(result);
+	public static <V> Done<V> success(V result) {
+		return new Done<V>(result);
 	}
 
 	/**

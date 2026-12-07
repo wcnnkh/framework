@@ -34,7 +34,7 @@ import java.util.stream.StreamSupport;
 
 import lombok.NonNull;
 import lombok.experimental.UtilityClass;
-import run.soeasy.framework.core.function.ThrowingConsumer;
+import run.soeasy.framework.core.function.Handler;
 import run.soeasy.framework.core.streaming.Streamable;
 import run.soeasy.framework.core.type.ReflectionUtils;
 import run.soeasy.framework.core.util.Assert;
@@ -69,7 +69,7 @@ public class CollectionUtils {
 	 * @throws E 消费过程中抛出的异常
 	 */
 	public static <T, E extends Throwable> void acceptAll(@NonNull Iterable<? extends T> iterable,
-			@NonNull ThrowingConsumer<? super T, ? extends E> consumer) throws E {
+			@NonNull Handler<? super T, ? extends E> consumer) throws E {
 		acceptAll(iterable.iterator(), consumer);
 	}
 
@@ -85,7 +85,7 @@ public class CollectionUtils {
 	 * @throws E 消费过程中抛出的异常
 	 */
 	public static <T, E extends Throwable> void acceptAll(@NonNull Iterator<? extends T> iterator,
-			@NonNull ThrowingConsumer<? super T, ? extends E> consumer) throws E {
+			@NonNull Handler<? super T, ? extends E> consumer) throws E {
 		if (iterator.hasNext()) {
 			try {
 				consumer.accept(iterator.next());

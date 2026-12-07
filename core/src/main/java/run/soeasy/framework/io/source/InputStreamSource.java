@@ -6,7 +6,6 @@ import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.function.ThrowingFunction;
 
 /**
  * 输入流源接口，用于提供 {@link InputStream} 实例。
@@ -26,7 +25,6 @@ import run.soeasy.framework.core.function.ThrowingFunction;
  *   <li>将 {@link InputStream} 的获取逻辑与消费逻辑解耦，支持延迟打开和自动关闭</li>
  *   <li>继承 {@link ReadableByteChannelSource} 获得通道级别的读取、传输和解码能力</li>
  *   <li>提供将内容读取为字节数组、缓冲区的便捷方法（继承自父接口）</li>
- *   <li>支持通过 {@link #decode(ThrowingFunction)} 将字节流解码为字符流</li>
  * </ul>
  *
  * <p>

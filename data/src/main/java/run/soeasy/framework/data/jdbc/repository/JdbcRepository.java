@@ -1,7 +1,5 @@
 package run.soeasy.framework.data.jdbc.repository;
 
-import java.util.stream.Stream;
-
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -37,10 +35,9 @@ public class JdbcRepository<T> implements Repository<T> {
 		return jdbcTemplate.query(entityTypeDescriptor, entity);
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
-	public Stream<T> stream() {
-		return (Stream<T>) jdbcTemplate.queryAll(entityTypeDescriptor).stream();
+	public Streamable<T> queryAll() {
+		return jdbcTemplate.queryAll(entityTypeDescriptor);
 	}
 
 	@Override

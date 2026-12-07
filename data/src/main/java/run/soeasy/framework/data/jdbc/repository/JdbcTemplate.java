@@ -10,6 +10,7 @@ import run.soeasy.framework.core.mapping.property.PropertyDescriptor;
 import run.soeasy.framework.core.streaming.Streamable;
 import run.soeasy.framework.data.jdbc.ConnectionFactory;
 import run.soeasy.framework.data.jdbc.Sql;
+import run.soeasy.framework.data.jdbc.SqlExecutor;
 import run.soeasy.framework.data.jdbc.convert.JdbcMapper;
 import run.soeasy.framework.data.jdbc.dialect.CommonSqlDialect;
 import run.soeasy.framework.data.jdbc.dialect.SqlDialect;
@@ -19,7 +20,7 @@ import run.soeasy.framework.data.orm.EntityDescriptor;
 @RequiredArgsConstructor
 public class JdbcTemplate {
 	@NonNull
-	private final ConnectionFactory connectionFactory;
+	private final SqlExecutor sqlExecutor;
 	@NonNull
 	private final JdbcMapper jdbcMapper;
 	@NonNull
@@ -36,7 +37,7 @@ public class JdbcTemplate {
 	public <T> Stage<Integer> delete(@NonNull TypeDescriptor typeDescriptor, @NonNull T entity) {
 		EntityDescriptor<PropertyAccessor> entityDescriptor = jdbcMapper.getEntityDescriptor(typeDescriptor, entity);
 		Sql sql = sqlDialect.toDeleteSql(entityDescriptor);
-		return connectionFactory.executeUpdate(sql);
+		return sqlExecutor.executeUpdate(sql);
 	}
 
 	public final <T> Stage<Integer> insert(@NonNull Class<T> entityClass, @NonNull T entity) {
@@ -46,7 +47,7 @@ public class JdbcTemplate {
 	public <T> Stage<Integer> insert(@NonNull TypeDescriptor typeDescriptor, @NonNull T entity) {
 		EntityDescriptor<PropertyAccessor> entityDescriptor = jdbcMapper.getEntityDescriptor(typeDescriptor, entity);
 		Sql sql = sqlDialect.toInsertSql(entityDescriptor);
-		return connectionFactory.executeUpdate(sql);
+		return sqlExecutor.executeUpdate(sql);
 	}
 
 	public final <T> Streamable<T> query(@NonNull Class<T> entityClass, @NonNull Sql sql) {
@@ -64,7 +65,7 @@ public class JdbcTemplate {
 
 	@SuppressWarnings("unchecked")
 	public <T> Streamable<T> query(@NonNull TypeDescriptor typeDescriptor, @NonNull Sql sql) {
-		return connectionFactory.query(sql, (resultSet) -> (T) jdbcMapper.convert(resultSet, typeDescriptor));
+		return sqlExecutor.query(sql, (resultSet) -> (T) jdbcMapper.convert(resultSet, typeDescriptor));
 	}
 
 	public final <T> Streamable<T> query(@NonNull TypeDescriptor typeDescriptor, @NonNull String statement,
@@ -95,6 +96,6 @@ public class JdbcTemplate {
 	public <T> Stage<Integer> update(@NonNull TypeDescriptor typeDescriptor, @NonNull T entity) {
 		EntityDescriptor<PropertyAccessor> entityDescriptor = jdbcMapper.getEntityDescriptor(typeDescriptor, entity);
 		Sql sql = sqlDialect.toUpdateSql(entityDescriptor);
-		return connectionFactory.executeUpdate(sql);
+		return sqlExecutor.executeUpdate(sql);
 	}
 }

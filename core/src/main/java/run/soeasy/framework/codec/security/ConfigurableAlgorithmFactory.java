@@ -5,7 +5,7 @@ import java.security.GeneralSecurityException;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import run.soeasy.framework.core.function.ThrowingConsumer;
+import run.soeasy.framework.core.function.Handler;
 
 /**
  * 可配置的算法工厂，实现{@link AlgorithmFactory}接口，通过组合基础算法工厂和算法初始化器，
@@ -17,7 +17,7 @@ import run.soeasy.framework.core.function.ThrowingConsumer;
  * @param <T> 算法类型（如Cipher、Signature等安全算法对象）
  * @author soeasy.run
  * @see AlgorithmFactory
- * @see ThrowingConsumer
+ * @see Handler
  */
 @Getter
 @RequiredArgsConstructor
@@ -33,7 +33,7 @@ public class ConfigurableAlgorithmFactory<T> implements AlgorithmFactory<T> {
      * 算法初始化器，用于在算法实例创建后对其进行配置（如设置密钥、参数等）
      */
     @NonNull
-    private final ThrowingConsumer<? super T, ? extends GeneralSecurityException> algorithmInitializer;
+    private final Handler<? super T, ? extends GeneralSecurityException> algorithmInitializer;
 
     /**
      * 创建并配置算法实例

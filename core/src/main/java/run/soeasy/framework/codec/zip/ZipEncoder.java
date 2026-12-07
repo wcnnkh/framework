@@ -13,7 +13,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.codec.io.BinaryCoder;
 import run.soeasy.framework.codec.io.BinaryEncoder;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.io.IOUtils;
 import run.soeasy.framework.io.buffer.StreamByteBufferTransporter;
 
@@ -38,7 +38,7 @@ public class ZipEncoder implements BinaryEncoder, StreamByteBufferTransporter {
 	public static final ZipEncoder UTF_8 = new ZipEncoder(StandardCharsets.UTF_8);
 
 	@NonNull
-	private final ThrowingFunction<? super OutputStream, ? extends ZipOutputStream, ? extends IOException> mapper;
+	private final Chain<? super OutputStream, ? extends ZipOutputStream, ? extends IOException> mapper;
 
 	/**
 	 * 构造ZIP编码器（使用默认的属性设置消费者）

@@ -2,6 +2,8 @@ package run.soeasy.framework.core.spi;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.type.ClassUtils;
+import run.soeasy.framework.core.type.ReflectionUtils;
 
 /**
  * 系统级单例复合服务发现器，整合配置化服务发现链与JDK原生SPI机制的全局统一入口。
@@ -93,5 +95,18 @@ public final class SystemServiceDiscoverer extends CompositeServiceDiscoverer {
 		Streamable<S> services = super.getServices(requiredType);
 		// 兜底：若配置链无结果，使用JDK SPI加载（保证返回非null）
 		return (services == null || services.isEmpty()) ? ServiceDiscoverer.load(requiredType) : services;
+	}
+
+	@SuppressWarnings("unchecked")
+	public static <T> Streamable<T> load(@NonNull Class<T> serviceClass, @NonNull Streamable<String> others,
+			ClassLoader classLoader) {
+		return getInstance().getServices(serviceClass).concat(
+				others.map((e) -> ClassUtils.findClass(e, classLoader)).filter((e) -> e.isPresent()).map((e) -> {
+					try {
+						return (T) ReflectionUtils.newInstance(e.get());
+					} catch (Exception ex) {
+						return null;
+					}
+				}).filter((e) -> e != null));
 	}
 }

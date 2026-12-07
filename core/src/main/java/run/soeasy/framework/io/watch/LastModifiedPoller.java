@@ -1,8 +1,6 @@
 package run.soeasy.framework.io.watch;
 
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import lombok.Getter;
 import lombok.NonNull;
@@ -11,6 +9,8 @@ import run.soeasy.framework.core.concurrent.Poller;
 import run.soeasy.framework.core.exchange.ChangeEvent;
 import run.soeasy.framework.core.exchange.ChangeType;
 import run.soeasy.framework.core.exchange.Publisher;
+import run.soeasy.framework.core.logging.Logger;
+import run.soeasy.framework.core.logging.LoggerManager;
 import run.soeasy.framework.core.streaming.Streamable;
 import run.soeasy.framework.io.source.LastModifiedAware;
 
@@ -19,7 +19,8 @@ import run.soeasy.framework.io.source.LastModifiedAware;
  * 并将变更事件通过{@link Publisher}发布，是监控{@link LastModifiedAware}类型资源状态的通用组件。
  * 
  * <p>
- * 核心机制： - 基于时间戳对比：通过资源的{@link LastModifiedAware#lastModified()}方法获取最后修改时间，与上一次记录的时间戳对比；
+ * 核心机制： -
+ * 基于时间戳对比：通过资源的{@link LastModifiedAware#lastModified()}方法获取最后修改时间，与上一次记录的时间戳对比；
  * - 事件驱动：根据时间戳变化判断变更类型（创建/更新/删除），封装为{@link ChangeEvent}并发布； -
  * 线程安全：关键操作（如时间戳获取与对比）通过同步块保证线程安全，避免并发场景下的状态不一致。
  * 
@@ -33,7 +34,7 @@ import run.soeasy.framework.io.source.LastModifiedAware;
 @RequiredArgsConstructor
 @Getter
 public class LastModifiedPoller<T extends LastModifiedAware> extends Poller {
-	private final static Logger LOGGER = Logger.getLogger(LastModifiedPoller.class.getName());
+	private static final Logger LOGGER = LoggerManager.getInstance().getLogger(LastModifiedPoller.class);
 
 	/**
 	 * 被监控的资源实例（非空），轮询器通过该实例获取最后修改时间以检测状态变化
@@ -71,8 +72,7 @@ public class LastModifiedPoller<T extends LastModifiedAware> extends Poller {
 				currentLastModified = resource.lastModified();
 			} catch (IOException e) {
 				// 忽略临时异常（如资源被占用、网络波动），仅记录跟踪日志
-				LOGGER.log(Level.WARNING, e,
-						() -> "Failed to get lastModified for resource " + resource);
+				LOGGER.warn(e, "Failed to get lastModified for resource {}", resource);
 			}
 			// 对比时间戳并触发事件
 			touchEvent(currentLastModified, this.lastModified);

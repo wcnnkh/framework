@@ -1,8 +1,6 @@
 package run.soeasy.framework.xml;
 
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
@@ -24,6 +22,8 @@ import org.xml.sax.SAXException;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
+import run.soeasy.framework.core.logging.Logger;
+import run.soeasy.framework.core.logging.LoggerManager;
 import run.soeasy.framework.dom.DocumentException;
 import run.soeasy.framework.dom.DocumentOperations;
 import run.soeasy.framework.io.AppendableWriter;
@@ -39,7 +39,7 @@ import run.soeasy.framework.io.ReadableReader;
 @Getter
 @Setter
 public class XmlTemplate implements DocumentOperations {
-	private static Logger log = Logger.getLogger(XmlTemplate.class.getName());
+	private static Logger logger = LoggerManager.getInstance().getLogger(XmlTemplate.class);
 
 	/** 文档构建工厂，用于创建DocumentBuilder实例（非线程安全，多线程修改配置需同步） */
 	@NonNull
@@ -77,13 +77,13 @@ public class XmlTemplate implements DocumentOperations {
 		try {
 			documentBuilderFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
 		} catch (ParserConfigurationException e) {
-			log.log(Level.SEVERE, e, () -> "Failed to set XML security features");
+			logger.warn(e, "Failed to set XML security features");
 		}
 
 		try {
 			this.transformerFactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
 		} catch (TransformerConfigurationException e) {
-			log.log(Level.SEVERE, e, () -> "Failed to set XML security features");
+			logger.warn(e, "Failed to set XML security features");
 		}
 	}
 

@@ -6,7 +6,6 @@ import java.nio.channels.Channels;
 import java.nio.channels.WritableByteChannel;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.function.ThrowingFunction;
 
 /**
  * 输出流源接口，用于提供 {@link OutputStream} 实例。
@@ -27,7 +26,6 @@ import run.soeasy.framework.core.function.ThrowingFunction;
  *   <li>将 {@link OutputStream} 的获取逻辑与消费逻辑解耦，支持延迟打开和自动关闭</li>
  *   <li>继承 {@link WritableByteChannelSource} 获得通道级别的写入、传输和编码能力</li>
  *   <li>提供从缓冲区或数据源写入内容的便捷方法（继承自父接口）</li>
- *   <li>支持通过 {@link #encode(ThrowingFunction)} 将输出流编码为字符写者</li>
  * </ul>
  *
  * <p>

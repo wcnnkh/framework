@@ -10,7 +10,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import run.soeasy.framework.codec.security.AlgorithmFactory;
 import run.soeasy.framework.codec.security.ConfigurableAlgorithmFactory;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.core.strings.StringUtils;
 
 /**
@@ -66,8 +66,8 @@ public class CipherFactory extends ConfigurableAlgorithmFactory<Cipher> {
      */
     public <K extends Key, F extends KeyFactory, E extends GeneralSecurityException> CipherFactory(int opmode,
             @NonNull AlgorithmFactory<? extends Cipher> algorithmFactory,
-            @NonNull ThrowingFunction<? super Cipher, ? extends F, ? extends E> keyFactorySpi,
-            @NonNull ThrowingFunction<? super F, ? extends K, ? extends E> keySpi,
+            @NonNull Chain<? super Cipher, ? extends F, ? extends E> keyFactorySpi,
+            @NonNull Chain<? super F, ? extends K, ? extends E> keySpi,
             @NonNull CipherKeyInitializer<? super K> cipherKeyInitializer) {
         this(opmode, algorithmFactory,
                 new UsingKeyFactoryCipherInitializer<K, F, E>(keyFactorySpi, keySpi, cipherKeyInitializer));
@@ -87,7 +87,7 @@ public class CipherFactory extends ConfigurableAlgorithmFactory<Cipher> {
      * @param cipherKeyInitializer 使用生成的密钥初始化Cipher的处理器
      */
     public <K extends Key, E extends GeneralSecurityException> CipherFactory(int opmode, @NonNull String transformation,
-            @NonNull ThrowingFunction<? super KeyFactory, ? extends K, ? extends E> keySpi,
+            @NonNull Chain<? super KeyFactory, ? extends K, ? extends E> keySpi,
             @NonNull CipherKeyInitializer<? super K> cipherKeyInitializer) {
         this(opmode, () -> Cipher.getInstance(transformation),
                 // 从Cipher算法中提取基础算法名称作为KeyFactory的算法（如从"AES/CBC..."中提取"AES"）

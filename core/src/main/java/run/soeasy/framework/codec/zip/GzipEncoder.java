@@ -9,7 +9,7 @@ import java.util.zip.GZIPOutputStream;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.codec.io.BinaryEncoder;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.io.IOUtils;
 import run.soeasy.framework.io.buffer.StreamByteBufferTransporter;
 
@@ -33,7 +33,7 @@ public class GzipEncoder implements BinaryEncoder, StreamByteBufferTransporter {
 	 */
 	public static final GzipEncoder DEFAULT = new GzipEncoder();
 	@NonNull
-	private final ThrowingFunction<? super OutputStream, ? extends GZIPOutputStream, ? extends IOException> mapper;
+	private final Chain<? super OutputStream, ? extends GZIPOutputStream, ? extends IOException> mapper;
 
 	public GzipEncoder() {
 		this(GZIPOutputStream::new);

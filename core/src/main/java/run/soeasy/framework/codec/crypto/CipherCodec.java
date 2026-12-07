@@ -17,7 +17,7 @@ import lombok.NonNull;
 import run.soeasy.framework.codec.CompositeCodec;
 import run.soeasy.framework.codec.io.BinaryCodec;
 import run.soeasy.framework.codec.security.AlgorithmFactory;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 
 /**
  * 基于Cipher的加解密编解码器，继承自{@link CompositeCodec}，整合了{@link CipherEncoder}（加密）和{@link CipherDecoder}（解密），
@@ -128,7 +128,7 @@ public class CipherCodec extends CompositeCodec<byte[], byte[], CipherEncoder, C
      */
     public CipherCodec(@NonNull String algorithm, @NonNull WorkModeCapable workModeCapable,
             @NonNull FillStyleCapable fillStyleCapable,
-            @NonNull ThrowingFunction<String, ? extends Cipher, ? extends GeneralSecurityException> cipherSpi,
+            @NonNull Chain<String, ? extends Cipher, ? extends GeneralSecurityException> cipherSpi,
             @NonNull CipherInitializer cipherInitializer) {
         this(
             () -> cipherSpi.apply(

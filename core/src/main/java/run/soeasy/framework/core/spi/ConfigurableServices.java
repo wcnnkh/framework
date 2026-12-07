@@ -2,11 +2,10 @@ package run.soeasy.framework.core.spi;
 
 import java.util.Comparator;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.exchange.Signal;
+import run.soeasy.framework.core.logging.LoggerManager;
 import run.soeasy.framework.core.streaming.Streamable;
 import run.soeasy.framework.core.type.ResolvableType;
 
@@ -34,14 +33,11 @@ import run.soeasy.framework.core.type.ResolvableType;
  * @see ServiceDiscoverer
  */
 public class ConfigurableServices<S> extends Services<S> implements Configurable {
-	/** JDK原生日志组件，用于记录配置容器的运行日志 */
-	private static final Logger log = Logger.getLogger(ConfigurableServices.class.getName());
-
 	/**
 	 * 目标服务类（泛型{S}对应的实际类型）
 	 * <p>
-	 * 1. volatile修饰保证多线程下的可见性，避免DCL场景下的指令重排问题；
-	 * 2. 支持两种设置方式：自动解析（基于{@link ResolvableType}解析泛型）、手动设置（{@link #setServiceClass(Class)}）；
+	 * 1. volatile修饰保证多线程下的可见性，避免DCL场景下的指令重排问题； 2.
+	 * 支持两种设置方式：自动解析（基于{@link ResolvableType}解析泛型）、手动设置（{@link #setServiceClass(Class)}）；
 	 * 3. 优先级：手动设置的值 &gt; 自动解析的泛型类型。
 	 * </p>
 	 */
@@ -67,11 +63,11 @@ public class ConfigurableServices<S> extends Services<S> implements Configurable
 	 * <ol>
 	 * <li>优先级：手动设置的serviceClass &gt; 自动解析的泛型类型；</li>
 	 * <li>自动解析流程：
-	 *   <ul>
-	 *   <li>通过{@link ResolvableType#forType(java.lang.reflect.Type)}获取当前类的类型信息；</li>
-	 *   <li>转换为{@link ConfigurableServices}类型，提取第0个泛型参数（即{S}）；</li>
-	 *   <li>获取泛型参数对应的原始类型，转换为{@code Class&lt;? extends S&gt;}；</li>
-	 *   </ul>
+	 * <ul>
+	 * <li>通过{@link ResolvableType#forType(java.lang.reflect.Type)}获取当前类的类型信息；</li>
+	 * <li>转换为{@link ConfigurableServices}类型，提取第0个泛型参数（即{S}）；</li>
+	 * <li>获取泛型参数对应的原始类型，转换为{@code Class&lt;? extends S&gt;}；</li>
+	 * </ul>
 	 * </li>
 	 * <li>异常处理：解析失败时记录WARNING日志，返回null。</li>
 	 * </ol>
@@ -87,12 +83,12 @@ public class ConfigurableServices<S> extends Services<S> implements Configurable
 						ResolvableType resolvableType = ResolvableType.forType(getClass())
 								.as(ConfigurableServices.class);
 						serviceClass = (Class<S>) resolvableType.getActualTypeArgument(0).getRawType();
-						log.finer("Generic type resolved successfully, auto-identified service class: "
-								+ serviceClass.getName());
+						LoggerManager.trace(ConfigurableServices.class,
+								"Generic type resolved successfully, auto-identified service class: "
+										+ serviceClass.getName());
 					} catch (Exception e) {
-						log.log(Level.WARNING,
-								"Failed to resolve generic type, please set service class manually via setServiceClass",
-								e);
+						LoggerManager.warn(ConfigurableServices.class, e,
+								"Failed to resolve generic type, please set service class manually via setServiceClass");
 						serviceClass = null;
 					}
 				}
@@ -112,15 +108,15 @@ public class ConfigurableServices<S> extends Services<S> implements Configurable
 	 */
 	public void setServiceClass(@NonNull Class<? extends S> serviceClass) {
 		this.serviceClass = serviceClass;
-		log.fine("Manually set service class to: " + serviceClass.getName());
+		LoggerManager.trace(getClass(), "Manually set service class to: " + serviceClass.getName());
 	}
 
 	/**
 	 * 配置结果缓存，键为{@link ServiceDiscoverer}，值为{@link Signal}
 	 * <p>
-	 * 1. 基于{@link ConcurrentHashMap}实现，保证多线程下的并发安全；
-	 * 2. 每次调用{@link #configure(ServiceDiscoverer)}都会尝试更新该缓存；
-	 * 3. 缓存值记录配置操作的结果，并支持回滚能力判断。
+	 * 1. 基于{@link ConcurrentHashMap}实现，保证多线程下的并发安全； 2.
+	 * 每次调用{@link #configure(ServiceDiscoverer)}都会尝试更新该缓存； 3.
+	 * 缓存值记录配置操作的结果，并支持回滚能力判断。
 	 * </p>
 	 */
 	private final ConcurrentHashMap<ServiceDiscoverer, Signal> configurationMap = new ConcurrentHashMap<>();
@@ -132,11 +128,11 @@ public class ConfigurableServices<S> extends Services<S> implements Configurable
 	 * <ol>
 	 * <li>前置校验：获取目标服务类，若为null则返回失败的{@link Signal}；</li>
 	 * <li>旧配置校验：
-	 *   <ul>
-	 *   <li>旧配置存在 &amp;&amp; 不支持回滚 → 拒绝刷新，返回旧配置；</li>
-	 *   <li>旧配置存在 &amp;&amp; 支持回滚 → 先执行回滚，再执行新配置；</li>
-	 *   <li>无旧配置 → 直接执行首次配置；</li>
-	 *   </ul>
+	 * <ul>
+	 * <li>旧配置存在 &amp;&amp; 不支持回滚 → 拒绝刷新，返回旧配置；</li>
+	 * <li>旧配置存在 &amp;&amp; 支持回滚 → 先执行回滚，再执行新配置；</li>
+	 * <li>无旧配置 → 直接执行首次配置；</li>
+	 * </ul>
 	 * </li>
 	 * <li>新配置执行：通过服务发现器获取服务实例，注册到容器并返回新的{@link Signal}；</li>
 	 * <li>异常处理：配置过程中抛出异常时，记录SEVERE日志并返回失败的{@link Signal}。</li>
@@ -156,7 +152,7 @@ public class ConfigurableServices<S> extends Services<S> implements Configurable
 		Class<? extends S> serviceClass = getServiceClass();
 		if (serviceClass == null) {
 			String errorMsg = "Failed to get service class (generic type resolution failed and not set manually)";
-			log.warning(errorMsg);
+			LoggerManager.warn(getClass(), errorMsg);
 			return Signal.failure(new IllegalStateException(errorMsg));
 		}
 
@@ -166,41 +162,44 @@ public class ConfigurableServices<S> extends Services<S> implements Configurable
 				if (!oldOp.isRollbackSupported()) {
 					String warnMsg = "Refresh rejected: old operation for service discoverer ["
 							+ dis.getClass().getName() + "] does not support rollback";
-					log.warning(warnMsg);
+					LoggerManager.warn(getClass(), warnMsg);
 					return oldOp; // 拒绝刷新，返回旧配置
 				}
 
 				// 步骤2：执行旧配置的回滚操作
 				Signal rollbackSuccess = oldOp.rollback();
 				if (rollbackSuccess.isSuccess()) {
-					log.fine("Old operation for service discoverer [" + dis.getClass().getName()
+					LoggerManager.trace(getClass(), "Old operation for service discoverer [" + dis.getClass().getName()
 							+ "] rolled back successfully before refresh");
 				} else {
-					log.warning("Failed to rollback old operation for service discoverer [" + dis.getClass().getName()
-							+ "], proceed to refresh anyway");
+					LoggerManager.warn(getClass(), "Failed to rollback old operation for service discoverer ["
+							+ dis.getClass().getName() + "], proceed to refresh anyway");
 				}
 			}
 
 			// 步骤3：执行新配置逻辑
 			try {
-				log.finer("Start refreshing configuration for service discoverer [" + dis.getClass().getName()
-						+ "], service class: " + serviceClass.getName());
+				LoggerManager.trace(getClass(), "Start refreshing configuration for service discoverer ["
+						+ dis.getClass().getName() + "], service class: " + serviceClass.getName());
 				Streamable<? extends S> serviceInstances = dis.getServices(serviceClass);
 				Signal newOp = registerAll(serviceInstances);
 
 				// 日志区分首次配置和刷新
 				if (oldOp == null) {
-					log.fine("First configuration for service discoverer [" + dis.getClass().getName()
-							+ "] succeeded, number of registered service instances: " + serviceInstances.count());
+					LoggerManager.trace(getClass(),
+							"First configuration for service discoverer [" + dis.getClass().getName()
+									+ "] succeeded, number of registered service instances: "
+									+ serviceInstances.count());
 				} else {
-					log.fine("Configuration refreshed for service discoverer [" + dis.getClass().getName()
-							+ "], number of registered service instances: " + serviceInstances.count());
+					LoggerManager.trace(getClass(),
+							"Configuration refreshed for service discoverer [" + dis.getClass().getName()
+									+ "], number of registered service instances: " + serviceInstances.count());
 				}
 				return newOp;
 			} catch (Exception e) {
 				String errorMsg = "Exception thrown during configuration refresh for service discoverer ["
 						+ dis.getClass().getName() + "], service class: " + serviceClass.getName();
-				log.log(Level.SEVERE, errorMsg, e);
+				LoggerManager.error(getClass(), e, errorMsg);
 				return Signal.failure(e);
 			}
 		});

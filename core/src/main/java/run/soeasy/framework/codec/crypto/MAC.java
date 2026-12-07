@@ -13,7 +13,7 @@ import lombok.NonNull;
 import run.soeasy.framework.codec.io.BinaryEncoder;
 import run.soeasy.framework.codec.security.AlgorithmCoder;
 import run.soeasy.framework.codec.security.AlgorithmFactory;
-import run.soeasy.framework.core.function.ThrowingConsumer;
+import run.soeasy.framework.core.function.Handler;
 import run.soeasy.framework.io.IOUtils;
 import run.soeasy.framework.io.buffer.BufferReader;
 import run.soeasy.framework.io.buffer.BufferWriter;
@@ -80,7 +80,7 @@ public class MAC extends AlgorithmCoder<Mac> implements BinaryEncoder{
      * @param encodeAlgorithmInitializer Mac初始化器（配置密钥、参数等）
      */
     public MAC(AlgorithmFactory<? extends Mac> encodeAlgorithmFactory,
-            @NonNull ThrowingConsumer<? super Mac, ? extends GeneralSecurityException> encodeAlgorithmInitializer) {
+            @NonNull Handler<? super Mac, ? extends GeneralSecurityException> encodeAlgorithmInitializer) {
         super(encodeAlgorithmFactory, encodeAlgorithmInitializer);
     }
     

@@ -1,7 +1,6 @@
 package run.soeasy.framework.data;
 
 import java.util.function.Function;
-import java.util.stream.Stream;
 
 import lombok.Getter;
 import lombok.NonNull;
@@ -21,8 +20,8 @@ class RepositoryToBucket<K, V, T, R extends Repository<T>> implements Bucket<K, 
 	private final Codec<KeyValue<K, V>, T> codec;
 
 	@Override
-	public Stream<KeyValue<K, V>> stream() {
-		return repository.stream().map(codec::decode);
+	public Mapping<K, V> queryAll() {
+		return repository.queryAll().map(codec::decode).toMapping(Function.identity());
 	}
 
 	@Override
@@ -44,7 +43,7 @@ class RepositoryToBucket<K, V, T, R extends Repository<T>> implements Bucket<K, 
 	}
 
 	@Override
-	public Streamable<V> getValues(K key) {
+	public Streamable<V> query(K key) {
 		T entity = codec.encode(KeyValue.of(key, null));
 		return repository.query(entity).map((e) -> codec.decode(e).getValue());
 	}

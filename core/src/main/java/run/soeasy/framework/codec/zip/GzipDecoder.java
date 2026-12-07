@@ -8,7 +8,7 @@ import java.util.zip.GZIPInputStream;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.codec.io.BinaryDecoder;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.io.IOUtils;
 import run.soeasy.framework.io.buffer.StreamByteBufferTransporter;
 
@@ -30,7 +30,7 @@ public class GzipDecoder implements BinaryDecoder, StreamByteBufferTransporter {
 	 */
 	public static final GzipDecoder DEFAULT = new GzipDecoder();
 	@NonNull
-	private final ThrowingFunction<? super InputStream, ? extends GZIPInputStream, ? extends IOException> mapper;
+	private final Chain<? super InputStream, ? extends GZIPInputStream, ? extends IOException> mapper;
 
 	public GzipDecoder() {
 		this(GZIPInputStream::new);

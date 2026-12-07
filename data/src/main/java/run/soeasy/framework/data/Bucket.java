@@ -1,7 +1,6 @@
 package run.soeasy.framework.data;
 
 import java.util.function.Function;
-import java.util.stream.Stream;
 
 import lombok.NonNull;
 import run.soeasy.framework.codec.Codec;
@@ -10,7 +9,7 @@ import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.streaming.Mapping;
 import run.soeasy.framework.core.streaming.Streamable;
 
-public interface Bucket<K, V> extends Mapping<K, V> {
+public interface Bucket<K, V> {
 	default Signal batchDelete(@NonNull Streamable<K> keys) {
 		return Signal.batch(keys.map((key) -> delete(key)));
 	}
@@ -20,7 +19,7 @@ public interface Bucket<K, V> extends Mapping<K, V> {
 	}
 
 	default Mapping<K, V> batchQuery(@NonNull Streamable<K> keys) {
-		return keys.flatMap((key) -> getValues(key).map((value) -> KeyValue.of(key, value)).stream())
+		return keys.flatMap((key) -> query(key).map((value) -> KeyValue.of(key, value)).stream())
 				.toMapping(Function.identity());
 	}
 
@@ -28,15 +27,13 @@ public interface Bucket<K, V> extends Mapping<K, V> {
 		return Signal.batch(keyValues.map((keyValue) -> update(keyValue.getKey(), keyValue.getValue())));
 	}
 
+	Mapping<K, V> queryAll();
+
+	Streamable<V> query(K key);
+
 	Signal delete(K key);
 
-	@Override
-	Streamable<V> getValues(K key);
-
 	Signal insert(K key, V value);
-
-	@Override
-	Stream<KeyValue<K, V>> stream();
 
 	default <T> Repository<T> toRepository(@NonNull Codec<T, KeyValue<K, V>> codec) {
 		return new BucketToRepository<>(this, codec);

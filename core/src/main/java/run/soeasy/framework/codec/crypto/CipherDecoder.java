@@ -10,7 +10,7 @@ import javax.crypto.Cipher;
 import lombok.NonNull;
 import run.soeasy.framework.codec.io.BinaryDecoder;
 import run.soeasy.framework.codec.security.AlgorithmFactory;
-import run.soeasy.framework.core.function.ThrowingFunction;
+import run.soeasy.framework.core.function.Chain;
 
 /**
  * 基于Cipher的解密解码器，继承自{@link CipherCoder}，
@@ -73,7 +73,7 @@ public class CipherDecoder extends CipherCoder implements BinaryDecoder{
 	 */
 	public <F extends KeyFactory, E extends GeneralSecurityException> CipherDecoder(
 			@NonNull AlgorithmFactory<? extends Cipher> algorithmFactory,
-			@NonNull ThrowingFunction<? super Cipher, ? extends F, ? extends E> keyFactorySpi,
+			@NonNull Chain<? super Cipher, ? extends F, ? extends E> keyFactorySpi,
 			@NonNull KeySpec publicKeySpec, @NonNull CipherKeyInitializer<? super Key> cipherKeyInitializer) {
 		super(new CipherFactory(Cipher.DECRYPT_MODE, algorithmFactory, keyFactorySpi,
 				(e) -> e.generatePublic(publicKeySpec), cipherKeyInitializer));

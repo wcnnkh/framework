@@ -6,7 +6,7 @@ import run.soeasy.framework.core.domain.KeyValue;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.streaming.Streamable;
 
-public interface Repository<T> extends Streamable<T> {
+public interface Repository<T> {
 	default Signal batchDelete(@NonNull Streamable<T> entities) {
 		return Signal.batch(entities.map((entity) -> delete(entity)));
 	}
@@ -26,6 +26,8 @@ public interface Repository<T> extends Streamable<T> {
 	Signal delete(@NonNull T entity);
 
 	Signal insert(@NonNull T entity);
+
+	Streamable<T> queryAll();
 
 	Streamable<T> query(@NonNull T entity);
 
