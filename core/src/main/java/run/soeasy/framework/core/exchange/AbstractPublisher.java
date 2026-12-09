@@ -1,0 +1,59 @@
+package run.soeasy.framework.core.exchange;
+
+import java.util.concurrent.Executor;
+
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * 通道抽象基类，提供消息通道的基本实现框架。 该类实现了{@link Publisher}接口，支持同步和异步消息发布模式，
+ * 通过Executor的有无来决定采用同步还是异步方式处理消息。
+ *
+ * <p>
+ * 核心特性：
+ * <ul>
+ * <li>双模式支持：同步和异步消息发布</li>
+ * <li>可配置执行器：通过setPublishExecutor方法配置异步执行器</li>
+ * <li>结果跟踪：异步模式下返回ListenableFutureTask跟踪执行结果</li>
+ * </ul>
+ *
+ * <p>
+ * 实现注意事项：
+ * <ul>
+ * <li>子类必须实现syncPublish方法定义同步发布逻辑</li>
+ * <li>timeout参数在当前实现中被忽略，仅用于接口兼容</li>
+ * <li>异步模式下的超时控制需由Executor实现提供</li>
+ * </ul>
+ *
+ * @param <T> 通道中传递的消息类型
+ * 
+ * @author soeasy.run
+ * @see Publisher
+ * @see ListenableFutureTask
+ */
+@Getter
+@Setter
+public abstract class AbstractPublisher<T, E extends Executor> implements Publisher<T> {
+
+	/**
+	 * 消息发布执行器，为null时使用同步模式
+	 */
+	private E executor;
+
+	@Override
+	public Signal publish(T resource) {
+		if (executor == null) {
+			syncPublish(resource);
+			return Signal.success();
+		} else {
+			return Signal.run(() -> syncPublish(resource), executor);
+		}
+	}
+
+	/**
+	 * 同步发布消息的抽象方法 子类必须实现此方法定义具体的消息发布逻辑
+	 * 
+	 * @param resource 待发布的消息资源
+	 */
+	public abstract void syncPublish(T resource);
+}

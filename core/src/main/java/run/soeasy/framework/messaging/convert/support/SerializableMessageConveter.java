@@ -7,7 +7,7 @@ import run.soeasy.framework.codec.serializer.SerializationConverter;
 import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.convert.value.TargetDescriptor;
 import run.soeasy.framework.core.convert.value.TypedData;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.io.mime.MimeType;
 import run.soeasy.framework.messaging.MediaType;
 import run.soeasy.framework.messaging.Message;

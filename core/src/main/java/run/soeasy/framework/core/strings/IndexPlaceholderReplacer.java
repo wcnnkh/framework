@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.strings;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @FunctionalInterface
 public interface IndexPlaceholderReplacer extends PlaceholderReplacer<Streamable<Object>> {

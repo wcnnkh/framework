@@ -4,8 +4,8 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import run.soeasy.framework.core.streaming.MultiMappedMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.MultiMappedMapping;
+import run.soeasy.framework.core.stream.Streamable;
 
 public class MultiMappedPropertyMapping<E extends PropertyDescriptor, W extends PropertyMapping<E>>
 		extends MultiMappedMapping<String, E, W> implements PropertyMapping<E> {

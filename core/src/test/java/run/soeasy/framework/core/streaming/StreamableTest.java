@@ -21,6 +21,9 @@ import java.util.stream.Stream;
 import org.junit.Test;
 
 import run.soeasy.framework.core.domain.KeyValue;
+import run.soeasy.framework.core.stream.NoUniqueElementException;
+import run.soeasy.framework.core.stream.Streamable;
+import run.soeasy.framework.core.stream.ZipIterator;
 
 /**
  * Streamable 核心功能单测（JUnit4） 覆盖静态工厂、元素判断、元素获取、集合转换、比较逻辑、流操作、拉链/拼接/缓存等核心场景

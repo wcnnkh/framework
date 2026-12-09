@@ -1,6 +1,6 @@
 package run.soeasy.framework.core.domain;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 父节点发现接口，定义了具有父子层级关系的对象的父节点访问和遍历能力。

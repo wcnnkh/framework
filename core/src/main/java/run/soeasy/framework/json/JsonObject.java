@@ -1,6 +1,6 @@
 package run.soeasy.framework.json;
 
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 public interface JsonObject extends JsonElement, Mapping<String, JsonElement> {
 

@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * 继承{@link FilterableMapper}的**全场景自适应映射器**，核心能力是根据源/目标上下文的数据类型，

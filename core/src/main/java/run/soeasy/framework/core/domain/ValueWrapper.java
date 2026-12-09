@@ -3,7 +3,7 @@ package run.soeasy.framework.core.domain;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 值包装器接口，用于包装{@link Value}实例并委托所有操作，

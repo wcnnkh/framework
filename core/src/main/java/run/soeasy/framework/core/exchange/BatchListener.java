@@ -1,6 +1,6 @@
 package run.soeasy.framework.core.exchange;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 批量监听器接口，定义处理批量事件的基本契约。

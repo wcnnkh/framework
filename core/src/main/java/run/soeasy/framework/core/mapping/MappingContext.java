@@ -5,7 +5,7 @@ import lombok.Getter;
 import run.soeasy.framework.core.attribute.SimpleAttributes;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.domain.KeyValue;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * 映射上下文类，用于维护映射操作中的上下文状态，支持嵌套上下文结构。

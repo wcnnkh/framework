@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.exchange;
 
 import run.soeasy.framework.core.domain.Wrapper;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @FunctionalInterface
 interface FakeSinglePublisher<T, W extends Publisher<Streamable<T>>> extends Publisher<T>, Wrapper<W> {

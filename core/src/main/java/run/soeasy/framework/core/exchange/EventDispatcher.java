@@ -2,19 +2,20 @@ package run.soeasy.framework.core.exchange;
 
 import java.util.EventListener;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executor;
 
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import run.soeasy.framework.core.collection.CollectionUtils;
-import run.soeasy.framework.core.streaming.Streamable;
-import run.soeasy.framework.core.streaming.function.Filter;
+import run.soeasy.framework.core.function.Filter;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 事件分发器实现，提供事件的发布和监听器管理功能。
  * <p>
- * 该类继承自{@link AbstractChannel}并实现{@link ListenableChannel}接口，
+ * 该类继承自{@link AbstractPublisher}并实现{@link ListenableChannel}接口，
  * 支持事件的同步发布、监听器注册与过滤，是事件驱动架构中的核心组件。
  *
  * <p>
@@ -36,10 +37,10 @@ import run.soeasy.framework.core.streaming.function.Filter;
 @RequiredArgsConstructor
 @Getter
 @Setter
-public class EventDispatcher<T> extends AbstractChannel<T> implements ListenableChannel<T> {
+public class EventDispatcher<T> extends AbstractPublisher<T, Executor> implements Dispatcher<T> {
 
 	/** 批量事件处理通道（伪实现，实际使用当前实例） */
-	private final FakeBatchListenableChannel<T, ListenableChannel<T>> batch = () -> this;
+	private final FakeBatchDispatcher<T, Dispatcher<T>> batch = () -> this;
 
 	/** 监听器注册表，用于存储和管理事件监听器 */
 	@NonNull
@@ -67,7 +68,7 @@ public class EventDispatcher<T> extends AbstractChannel<T> implements Listenable
 	 * @return 批量事件处理通道
 	 */
 	@Override
-	public BatchListenableChannel<T> batch() {
+	public BatchDispatcher<T> batch() {
 		return batch;
 	}
 

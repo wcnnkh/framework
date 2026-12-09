@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.attribute;
 
 import run.soeasy.framework.core.domain.Wrapper;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 属性包装器接口，用于对Attributes实例进行统一封装和操作委托。

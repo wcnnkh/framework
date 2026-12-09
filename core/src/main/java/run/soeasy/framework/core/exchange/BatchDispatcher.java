@@ -1,6 +1,6 @@
 package run.soeasy.framework.core.exchange;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 批量分发器接口，定义支持批量消息处理和监听器管理的能力。

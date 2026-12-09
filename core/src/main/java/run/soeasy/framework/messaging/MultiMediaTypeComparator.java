@@ -3,7 +3,7 @@ package run.soeasy.framework.messaging;
 import java.util.Comparator;
 import java.util.List;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 public class MultiMediaTypeComparator<T extends MediaType> implements Comparator<Streamable<T>> {
 

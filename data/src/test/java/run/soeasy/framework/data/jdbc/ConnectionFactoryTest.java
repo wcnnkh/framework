@@ -9,7 +9,7 @@ import org.junit.Test;
 
 import lombok.Data;
 import run.soeasy.framework.core.util.RandomUtils;
-import run.soeasy.framework.data.jdbc.repository.JdbcTemplate;
+import run.soeasy.framework.data.jdbc.dialect.JdbcTemplate;
 import run.soeasy.framework.data.orm.annotation.Entity;
 import run.soeasy.framework.data.orm.annotation.PrimaryKey;
 
@@ -32,13 +32,13 @@ public class ConnectionFactoryTest {
 			boolean executed = connectionFactory.acquire().prepareStatement(createTableSql).execute();
 			System.out.println(executed);
 			System.out.println("---------");
-			int value = connectionFactory.acquire()
-					.prepareStatement("insert into user (user_name, age) values (?,?)").setParams("soeasy.run", 1)
-					.executeUpdate();
+			int value = connectionFactory.acquire().prepareStatement("insert into user (user_name, age) values (?,?)")
+					.setParams("soeasy.run", 1).executeUpdate();
 			System.out.println(value);
 			String querySql = "select * from user";
 			System.out.println("---------");
-			System.out.println(connectionFactory.acquire().prepareStatement(querySql).query(JdbcUtils::getRowValueMap).toList());
+			System.out.println(
+					connectionFactory.acquire().prepareStatement(querySql).query(JdbcUtils::getRowValueMap).toList());
 			System.out.println("---------");
 
 			JdbcTemplate jdbcTemplate = new JdbcTemplate(connectionFactory);
@@ -48,12 +48,11 @@ public class ConnectionFactoryTest {
 			entity.setUserName(RandomUtils.randomString(10));
 			jdbcTemplate.insert(User.class, entity);
 			jdbcTemplate.queryAll(User.class).forEach((user) -> {
+				System.out.println(user);
 				User result = jdbcTemplate.query(User.class, user).getFirst();
 				assert result.equals(user);
 				jdbcTemplate.update(User.class, result);
-				System.out.println(user);
 				assert user.getAge() == 1;
-
 				jdbcTemplate.delete(User.class, user);
 			});
 			System.out.println("---------");

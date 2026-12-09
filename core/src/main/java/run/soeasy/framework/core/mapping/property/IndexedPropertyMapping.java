@@ -4,8 +4,8 @@ import java.util.Collection;
 import java.util.function.Supplier;
 
 import run.soeasy.framework.core.domain.KeyValue;
-import run.soeasy.framework.core.streaming.IndexedMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.IndexedMapping;
+import run.soeasy.framework.core.stream.Streamable;
 
 public class IndexedPropertyMapping<E extends PropertyDescriptor, W extends PropertyMapping<E>>
 		extends IndexedMapping<String, E, W> implements PropertyMapping<E> {

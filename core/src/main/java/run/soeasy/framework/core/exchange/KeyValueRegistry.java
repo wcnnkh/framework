@@ -2,8 +2,8 @@ package run.soeasy.framework.core.exchange;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.domain.KeyValue;
-import run.soeasy.framework.core.streaming.Mapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Mapping;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 键值对注册表接口 提供键值对的注册、注销和查询功能 继承Registry复用注册/注销能力

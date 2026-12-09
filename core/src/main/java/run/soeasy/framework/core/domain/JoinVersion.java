@@ -4,8 +4,8 @@ import java.util.stream.Collectors;
 
 import lombok.Data;
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
-import run.soeasy.framework.core.streaming.ZipIterator;
+import run.soeasy.framework.core.stream.Streamable;
+import run.soeasy.framework.core.stream.ZipIterator;
 
 /**
  * 组合版本实现，用于将多个{@link Version}对象组合为一个复合版本。

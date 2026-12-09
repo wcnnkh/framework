@@ -8,7 +8,7 @@ import java.util.Collection;
 import lombok.NonNull;
 import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.collection.CollectionUtils;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.util.Assert;
 
 /**

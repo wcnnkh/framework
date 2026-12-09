@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.type;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 类成员工厂接口，定义创建类成员提供者的标准方法。

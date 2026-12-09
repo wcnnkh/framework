@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.domain;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 这是一个抽象的版本，意味的是可以进行比较的

@@ -7,7 +7,7 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 类成员加载器，用于递归加载类及其继承体系（父类和接口）的成员， 实现{@link Streamable}接口以支持成员的统一访问和管理。

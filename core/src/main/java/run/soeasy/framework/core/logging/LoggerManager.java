@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import lombok.NonNull;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.spi.SystemServiceDiscoverer;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 public final class LoggerManager implements LoggerFactory {
 	private static final String[] SUPPORTS = new String[] {

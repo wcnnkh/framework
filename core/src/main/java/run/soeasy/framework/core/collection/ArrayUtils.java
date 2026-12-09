@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 
 import lombok.NonNull;
 import lombok.experimental.UtilityClass;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 数组工具类 提供数组操作的各种实用方法，包括克隆、比较、合并、转换等功能

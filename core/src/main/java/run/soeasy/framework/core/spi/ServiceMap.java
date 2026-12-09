@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentSkipListMap;
 import lombok.Getter;
 import run.soeasy.framework.core.exchange.MapContainer;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @Getter
 public class ServiceMap<K, S> extends MapContainer<K, S, ConcurrentSkipListMap<K, S>>

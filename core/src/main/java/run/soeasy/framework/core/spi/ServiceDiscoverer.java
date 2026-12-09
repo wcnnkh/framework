@@ -3,7 +3,7 @@ package run.soeasy.framework.core.spi;
 import java.util.ServiceLoader;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 服务发现器接口，用于根据指定类型动态发现并获取服务实例集合。

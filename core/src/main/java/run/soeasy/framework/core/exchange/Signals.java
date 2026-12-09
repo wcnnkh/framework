@@ -7,7 +7,7 @@ import java.util.concurrent.TimeoutException;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 public interface Signals<T extends Signal> extends Signal {
 	public static interface CompositePattern {

@@ -9,7 +9,7 @@ import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.exchange.Stage;
 import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.core.function.Handle;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 数据库连接工厂接口，定义获取数据库连接（{@link Connection}）的标准方法，
@@ -45,8 +45,8 @@ public interface ConnectionFactory extends SqlExecutor {
 	}
 
 	@Override
-	default <T> Streamable<T> query(@NonNull Sql sql,
-			@NonNull Chain<? super ResultSet, ? extends T, ? extends SQLException> mapper) {
+	default <E> Streamable<E> query(@NonNull Sql sql,
+			Chain<? super ResultSet, ? extends E, ? extends SQLException> mapper) {
 		return acquire().prepareStatement(sql.getScript()).setParams(sql.getArgs()).query(mapper);
 	}
 }

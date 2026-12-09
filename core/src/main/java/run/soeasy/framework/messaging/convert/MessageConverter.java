@@ -2,7 +2,7 @@ package run.soeasy.framework.messaging.convert;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.convert.value.AccessibleDescriptor;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.messaging.MediaType;
 import run.soeasy.framework.messaging.Message;
 

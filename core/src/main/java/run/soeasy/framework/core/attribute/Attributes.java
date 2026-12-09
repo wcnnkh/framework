@@ -1,6 +1,6 @@
 package run.soeasy.framework.core.attribute;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 属性访问接口，定义了属性的基本操作契约。

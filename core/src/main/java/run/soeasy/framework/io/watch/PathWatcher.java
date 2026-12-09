@@ -15,8 +15,8 @@ import run.soeasy.framework.core.exchange.Lifecycle;
 import run.soeasy.framework.core.exchange.Publisher;
 import run.soeasy.framework.core.exchange.Registry;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Streamable;
-import run.soeasy.framework.core.streaming.StreamableWrapper;
+import run.soeasy.framework.core.stream.Streamable;
+import run.soeasy.framework.core.stream.StreamableWrapper;
 import run.soeasy.framework.io.source.PathSource;
 
 /**

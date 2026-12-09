@@ -23,8 +23,8 @@ import lombok.NonNull;
 import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.collection.CollectionUtils;
 import run.soeasy.framework.core.logging.LoggerManager;
-import run.soeasy.framework.core.page.OffsetConsumer;
-import run.soeasy.framework.core.page.OffsetCopier;
+import run.soeasy.framework.core.stream.OffsetConsumer;
+import run.soeasy.framework.core.stream.OffsetCopier;
 import run.soeasy.framework.io.buffer.BufferConsumer;
 import run.soeasy.framework.io.buffer.BufferReader;
 

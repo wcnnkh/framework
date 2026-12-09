@@ -22,7 +22,7 @@ import run.soeasy.framework.core.collection.LinkedMultiValueMap;
 import run.soeasy.framework.core.collection.MultiValueMap;
 import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.domain.KeyValue;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * KeyValueFormat 核心功能单元测试（JUnit4 原生断言 + 流程打印）

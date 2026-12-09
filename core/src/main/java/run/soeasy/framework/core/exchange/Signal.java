@@ -16,7 +16,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.exchange.Signals.CompositePattern;
 import run.soeasy.framework.core.exchange.Signals.CompositeSignals;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 public interface Signal {
 	public static abstract class And extends MatchCompositePattern {

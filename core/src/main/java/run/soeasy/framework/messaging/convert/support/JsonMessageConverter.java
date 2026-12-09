@@ -1,6 +1,6 @@
 package run.soeasy.framework.messaging.convert.support;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.messaging.MediaType;
 
 /**

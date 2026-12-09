@@ -14,8 +14,8 @@ import java.util.stream.Stream;
 import lombok.NonNull;
 import run.soeasy.framework.core.domain.KeyValue;
 import run.soeasy.framework.core.math.NumberUtils;
-import run.soeasy.framework.core.streaming.Mapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Mapping;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 属性映射核心接口，基于{@link Mapping}扩展属性描述符的专属映射能力。
@@ -134,7 +134,7 @@ public interface PropertyMapping<E extends PropertyDescriptor> extends Mapping<S
 	 * <ul>
 	 * <li>{@link NumberUtils#toInteger(Number)}会在传入非整数（如Double.NaN）、数值溢出（如Long.MAX_VALUE+1）时抛异常，
 	 * 需调用方保证Number类型的合法性；</li>
-	 * <li>属性名匹配时，若存在多个匹配项，不会抛{@link run.soeasy.framework.core.streaming.NoUniqueElementException}，
+	 * <li>属性名匹配时，若存在多个匹配项，不会抛{@link run.soeasy.framework.core.stream.NoUniqueElementException}，
 	 * 直接返回{@link Optional#empty()}。</li>
 	 * </ul>
 	 *

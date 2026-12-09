@@ -13,8 +13,8 @@ import run.soeasy.framework.core.convert.value.TypedData;
 import run.soeasy.framework.core.domain.KeyValue;
 import run.soeasy.framework.core.exchange.KeyValueRegistry;
 import run.soeasy.framework.core.exchange.Registry;
-import run.soeasy.framework.core.streaming.Mapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Mapping;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.util.ObjectUtils;
 
 @RequiredArgsConstructor

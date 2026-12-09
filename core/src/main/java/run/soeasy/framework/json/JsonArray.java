@@ -1,6 +1,6 @@
 package run.soeasy.framework.json;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 public interface JsonArray extends JsonElement, Streamable<JsonElement> {
 	@Override

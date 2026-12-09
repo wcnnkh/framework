@@ -6,7 +6,7 @@ import lombok.NonNull;
 import run.soeasy.framework.aop.jdk.JdkProxyFactory;
 import run.soeasy.framework.core.collection.ArrayUtils;
 import run.soeasy.framework.core.execute.Execution;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.strings.StringUtils;
 import run.soeasy.framework.core.util.RandomUtils;
 

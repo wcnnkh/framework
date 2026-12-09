@@ -8,7 +8,7 @@ import java.util.Optional;
 import java.util.function.Function;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.util.Assert;
 import run.soeasy.framework.core.util.ObjectUtils;
 

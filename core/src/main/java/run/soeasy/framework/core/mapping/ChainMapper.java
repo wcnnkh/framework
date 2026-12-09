@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * 链式映射处理器，实现{@link Mapper}接口，通过责任链模式按顺序执行多个映射过滤器，

@@ -13,7 +13,7 @@ import run.soeasy.framework.core.domain.CharSequenceTemplate;
 import run.soeasy.framework.core.domain.NumberValue;
 import run.soeasy.framework.core.domain.Value;
 import run.soeasy.framework.core.domain.Version;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.type.ClassUtils;
 
 /**

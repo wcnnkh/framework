@@ -12,7 +12,7 @@ import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.domain.KeyValue;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.data.jdbc.JdbcException;
 
 /**

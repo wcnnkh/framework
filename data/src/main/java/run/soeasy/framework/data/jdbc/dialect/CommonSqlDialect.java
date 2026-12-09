@@ -5,29 +5,31 @@ import java.util.Iterator;
 import java.util.List;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.mapping.property.PropertyAccessor;
-import run.soeasy.framework.core.mapping.property.PropertyDescriptor;
+import run.soeasy.framework.core.convert.value.AccessibleDescriptor;
+import run.soeasy.framework.core.convert.value.TypedValueAccessor;
+import run.soeasy.framework.data.DataDescriptor;
+import run.soeasy.framework.data.FieldDescriptor;
 import run.soeasy.framework.data.jdbc.Sql;
-import run.soeasy.framework.data.orm.ColumnDescriptor;
-import run.soeasy.framework.data.orm.EntityDescriptor;
 
 public class CommonSqlDialect implements SqlDialect {
+	static final CommonSqlDialect INSTANCE = new CommonSqlDialect();
 
 	@Override
-	public <E extends PropertyDescriptor> Sql toQueryAllSql(@NonNull EntityDescriptor<E> entityDescriptor) {
-		return new Sql("select * from " + entityDescriptor.getName());
+	public <E extends AccessibleDescriptor, F extends FieldDescriptor<E>> Sql toQueryAllSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor) {
+		return new Sql("select * from " + dataDescriptor.getName());
 	}
 
 	@Override
-	public <E extends PropertyAccessor> Sql toDeleteSql(@NonNull EntityDescriptor<E> entityDescriptor) {
+	public <E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toDeleteSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor) {
 		List<Object> args = new ArrayList<Object>();
-		StringBuilder sb = new StringBuilder("select * from " + entityDescriptor.getName() + " where ");
-		Iterator<ColumnDescriptor<E>> iterator = entityDescriptor.getColumns().filter((e) -> e.isPrimaryKey()).toList()
-				.iterator();
+		StringBuilder sb = new StringBuilder("select * from " + dataDescriptor.getName() + " where ");
+		Iterator<F> iterator = dataDescriptor.getFields().filter((e) -> e.isPrimaryKey()).toList().iterator();
 		while (iterator.hasNext()) {
-			ColumnDescriptor<E> column = iterator.next();
+			FieldDescriptor<E> column = iterator.next();
 			sb.append(column.getName()).append("=?");
-			args.add(column.getProperty().get());
+			args.add(column.getSource().get());
 			if (iterator.hasNext()) {
 				sb.append(" and ");
 			}
@@ -36,14 +38,15 @@ public class CommonSqlDialect implements SqlDialect {
 	}
 
 	@Override
-	public <E extends PropertyAccessor> Sql toInsertSql(@NonNull EntityDescriptor<E> entityDescriptor) {
+	public <E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toInsertSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor) {
 		List<Object> args = new ArrayList<Object>();
-		StringBuilder sb = new StringBuilder("insert into " + entityDescriptor.getName() + "(");
-		Iterator<ColumnDescriptor<E>> iterator = entityDescriptor.getColumns().toList().iterator();
+		StringBuilder sb = new StringBuilder("insert into " + dataDescriptor.getName() + "(");
+		Iterator<F> iterator = dataDescriptor.getFields().toList().iterator();
 		while (iterator.hasNext()) {
-			ColumnDescriptor<E> column = iterator.next();
+			FieldDescriptor<E> column = iterator.next();
 			sb.append(column.getName());
-			args.add(column.getProperty().get());
+			args.add(column.getSource().get());
 			if (iterator.hasNext()) {
 				sb.append(", ");
 			}
@@ -63,15 +66,15 @@ public class CommonSqlDialect implements SqlDialect {
 	}
 
 	@Override
-	public <E extends PropertyAccessor> Sql toQuerySql(@NonNull EntityDescriptor<E> entityDescriptor) {
+	public <E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toQuerySql(
+			@NonNull DataDescriptor<E, F> dataDescriptor) {
 		List<Object> args = new ArrayList<Object>();
-		StringBuilder sb = new StringBuilder("select * from " + entityDescriptor.getName() + " where ");
-		Iterator<ColumnDescriptor<E>> iterator = entityDescriptor.getColumns().filter((e) -> e.isPrimaryKey()).toList()
-				.iterator();
+		StringBuilder sb = new StringBuilder("select * from " + dataDescriptor.getName() + " where ");
+		Iterator<F> iterator = dataDescriptor.getFields().filter((e) -> e.isPrimaryKey()).toList().iterator();
 		while (iterator.hasNext()) {
-			ColumnDescriptor<E> column = iterator.next();
+			FieldDescriptor<E> column = iterator.next();
 			sb.append(column.getName()).append("=?");
-			args.add(column.getProperty().get());
+			args.add(column.getSource().get());
 			if (iterator.hasNext()) {
 				sb.append(" and ");
 			}
@@ -80,25 +83,26 @@ public class CommonSqlDialect implements SqlDialect {
 	}
 
 	@Override
-	public <E extends PropertyAccessor> Sql toUpdateSql(@NonNull EntityDescriptor<E> entityDescriptor) {
+	public <E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toUpdateSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor) {
 		List<Object> args = new ArrayList<Object>();
-		StringBuilder sb = new StringBuilder("update " + entityDescriptor.getName() + " set ");
-		List<ColumnDescriptor<E>> columns = entityDescriptor.getColumns().toList();
-		Iterator<ColumnDescriptor<E>> updateIterator = columns.stream().filter((e) -> !e.isPrimaryKey()).iterator();
+		StringBuilder sb = new StringBuilder("update " + dataDescriptor.getName() + " set ");
+		List<F> columns = dataDescriptor.getFields().toList();
+		Iterator<F> updateIterator = columns.stream().filter((e) -> !e.isPrimaryKey()).iterator();
 		while (updateIterator.hasNext()) {
-			ColumnDescriptor<E> column = updateIterator.next();
+			FieldDescriptor<E> column = updateIterator.next();
 			sb.append(column.getName()).append("=?");
-			args.add(column.getProperty().get());
+			args.add(column.getSource().get());
 			if (updateIterator.hasNext()) {
 				sb.append(", ");
 			}
 		}
 		sb.append(" where ");
-		Iterator<ColumnDescriptor<E>> whereIterator = columns.stream().filter((e) -> e.isPrimaryKey()).iterator();
+		Iterator<F> whereIterator = columns.stream().filter((e) -> e.isPrimaryKey()).iterator();
 		while (whereIterator.hasNext()) {
-			ColumnDescriptor<E> column = whereIterator.next();
+			FieldDescriptor<E> column = whereIterator.next();
 			sb.append(column.getName()).append("=?");
-			args.add(column.getProperty().get());
+			args.add(column.getSource().get());
 			if (whereIterator.hasNext()) {
 				sb.append(" and ");
 			}

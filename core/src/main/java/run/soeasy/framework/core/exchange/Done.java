@@ -104,4 +104,14 @@ public final class Done<V> implements Stage<V> {
 	public final V join(long timeout, @NonNull TimeUnit unit) throws TimeoutException {
 		return join();
 	}
+
+	@Override
+	public Stage<V> sync() {
+		return this;
+	}
+
+	@Override
+	public Stage<V> sync(long timeout, @NonNull TimeUnit unit) throws TimeoutException {
+		return this;
+	}
 }

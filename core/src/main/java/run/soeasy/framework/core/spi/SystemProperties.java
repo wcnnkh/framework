@@ -10,7 +10,7 @@ import run.soeasy.framework.core.convert.support.SystemConversionService;
 import run.soeasy.framework.core.mapping.property.MapMapping;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 系统属性/环境变量的属性映射实现（参考MapMapping结构）

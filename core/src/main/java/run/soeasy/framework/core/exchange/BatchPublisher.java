@@ -1,6 +1,6 @@
 package run.soeasy.framework.core.exchange;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 批量发布器接口，定义发布批量消息的基本契约。
@@ -28,6 +28,7 @@ import run.soeasy.framework.core.streaming.Streamable;
  * @see Publisher
  * @see Streamable
  */
+@FunctionalInterface
 public interface BatchPublisher<T> extends Publisher<Streamable<T>> {
 
     /**

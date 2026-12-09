@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.collection.CollectionUtils;
 import run.soeasy.framework.core.concurrent.Poller;
 import run.soeasy.framework.core.exchange.Publisher;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * WatchKey事件轮询器，继承自{@link Poller}，用于通过轮询方式处理{@link WatchKey}中的文件系统事件（{@link WatchEvent}），

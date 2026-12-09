@@ -10,7 +10,7 @@ import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.domain.CharSequenceSplitIterator;
 import run.soeasy.framework.core.domain.CharSequenceTemplate;
 import run.soeasy.framework.core.domain.Range;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.io.IOUtils;
 
 /**

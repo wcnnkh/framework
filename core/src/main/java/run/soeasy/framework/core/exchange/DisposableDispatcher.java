@@ -2,6 +2,7 @@ package run.soeasy.framework.core.exchange;
 
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.Executor;
 
 import lombok.NonNull;
 
@@ -31,7 +32,7 @@ import lombok.NonNull;
  * @author soeasy.run
  * @see ListenableChannel
  */
-public class DisposableDispatcher<T> extends AbstractChannel<T> implements ListenableChannel<T> {
+public class DisposableDispatcher<T> extends AbstractPublisher<T, Executor> implements Dispatcher<T> {
 	/** 监听器注册表，使用队列容器确保FIFO顺序处理 */
 	private final CollectionContainer<Listener<T>, Queue<Listener<T>>> registry = new CollectionContainer<>(
 			new ConcurrentLinkedQueue<>());

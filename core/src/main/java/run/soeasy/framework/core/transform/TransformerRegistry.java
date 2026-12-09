@@ -10,7 +10,7 @@ import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.convert.TypeMapping;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.spi.ServiceMap;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 转换器注册表，用于注册、管理和查找{@link Transformer}实例，

@@ -2,7 +2,7 @@ package run.soeasy.framework.core.spi;
 
 import lombok.Getter;
 import run.soeasy.framework.core.comparator.TypeComparator;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.type.ClassUtils;
 
 @Getter

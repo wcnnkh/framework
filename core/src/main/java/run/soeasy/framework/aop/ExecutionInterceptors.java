@@ -3,7 +3,7 @@ package run.soeasy.framework.aop;
 import lombok.Data;
 import lombok.NonNull;
 import run.soeasy.framework.core.execute.Execution;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 执行拦截器集合，实现{@link ExecutionInterceptor}接口，用于管理一组组拦截器并形成拦截链，

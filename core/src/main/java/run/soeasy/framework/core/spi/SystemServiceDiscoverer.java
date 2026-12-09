@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.spi;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.type.ClassUtils;
 import run.soeasy.framework.core.type.ReflectionUtils;
 

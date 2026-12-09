@@ -6,8 +6,8 @@ import java.util.function.Function;
 import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
-import run.soeasy.framework.core.streaming.Streamable;
-import run.soeasy.framework.core.streaming.StreamableWrapper;
+import run.soeasy.framework.core.stream.Streamable;
+import run.soeasy.framework.core.stream.StreamableWrapper;
 
 /**
  * 类成员解析器，用于加载和管理类的成员（如字段、方法、构造函数等），

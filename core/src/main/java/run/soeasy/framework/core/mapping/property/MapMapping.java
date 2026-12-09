@@ -10,7 +10,7 @@ import run.soeasy.framework.core.convert.ConversionException;
 import run.soeasy.framework.core.convert.Converter;
 import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.convert.support.SystemConversionService;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @RequiredArgsConstructor
 @Getter
@@ -24,10 +24,10 @@ public class MapMapping implements PropertyMapping<PropertyAccessor> {
 	/** Map的类型描述符，用于获取值的类型信息，不可为null */
 	@NonNull
 	private final TypeDescriptor typeDescriptor;
-	
+
 	/** 类型转换器，用于Map值的类型转换，默认为系统转换服务 */
 	private Converter converter = SystemConversionService.getInstance();
-	
+
 	@SuppressWarnings("unchecked")
 	@Override
 	public Streamable<PropertyAccessor> elements() {
@@ -132,7 +132,13 @@ public class MapMapping implements PropertyMapping<PropertyAccessor> {
 		@Override
 		public TypeDescriptor getRequiredTypeDescriptor() {
 			TypeDescriptor required = typeDescriptor.getMapValueTypeDescriptor();
-			return required == null? TypeDescriptor.valueOf(Object.class):required;
+			if ((required == null || required.getType() == Object.class) && map.containsKey(key)) {
+				Object value = map.get(key);
+				if (value != null) {
+					required = TypeDescriptor.forObject(value);
+				}
+			}
+			return required == null ? TypeDescriptor.valueOf(Object.class) : required;
 		}
 
 		/**

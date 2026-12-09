@@ -8,7 +8,7 @@ import run.soeasy.framework.core.annotation.AnnotationArrayAnnotatedElement;
 import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.mapping.property.PropertyDescriptor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.type.ResolvableType;
 
 /**

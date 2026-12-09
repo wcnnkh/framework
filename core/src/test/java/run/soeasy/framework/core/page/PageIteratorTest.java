@@ -3,6 +3,9 @@ package run.soeasy.framework.core.page;
 import org.junit.Assert;
 import org.junit.Test;
 
+import run.soeasy.framework.core.stream.Page;
+import run.soeasy.framework.core.stream.PageIterator;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;

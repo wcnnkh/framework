@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.mapping.property;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 public class StreamablePropertyMapping<E extends PropertyDescriptor> implements PropertyMapping<E> {
 	private final Streamable<E> elements;

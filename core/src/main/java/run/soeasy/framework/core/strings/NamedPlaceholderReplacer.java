@@ -3,7 +3,7 @@ package run.soeasy.framework.core.strings;
 import java.util.Map;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 @FunctionalInterface
 public interface NamedPlaceholderReplacer extends PlaceholderReplacer<Mapping<String, Object>> {

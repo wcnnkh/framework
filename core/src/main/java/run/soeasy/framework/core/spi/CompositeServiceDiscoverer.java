@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.spi;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 可配置的服务提供者工厂，管理多个服务提供者工厂实例，实现服务发现的链式查找。

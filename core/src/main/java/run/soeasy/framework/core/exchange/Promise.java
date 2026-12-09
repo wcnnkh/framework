@@ -1,6 +1,8 @@
 package run.soeasy.framework.core.exchange;
 
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.Function;
 
 import lombok.NonNull;
@@ -153,5 +155,21 @@ public class Promise<V> extends CompletableFuture<V> implements ListenableTrace<
 			}
 		}
 		return dispatcher.registerListener(listener);
+	}
+
+	@Override
+	public Stage<V> sync() {
+		if (isDone()) {
+			return this;
+		}
+		return ListenableTrace.super.sync();
+	}
+
+	@Override
+	public Stage<V> sync(long timeout, @NonNull TimeUnit unit) throws TimeoutException {
+		if (isDone()) {
+			return this;
+		}
+		return ListenableTrace.super.sync(timeout, unit);
 	}
 }

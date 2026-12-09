@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import lombok.NonNull;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.logging.LoggerManager;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.type.ResolvableType;
 
 /**

@@ -15,7 +15,7 @@ import run.soeasy.framework.core.collection.ArrayUtils;
 import run.soeasy.framework.core.collection.LRULinkedHashMap;
 import run.soeasy.framework.core.execute.reflect.ReflectionMethod;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.type.ReflectionUtils;
 
 /**

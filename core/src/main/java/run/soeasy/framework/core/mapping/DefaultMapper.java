@@ -12,7 +12,7 @@ import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.spi.ConfigurableServices;
 import run.soeasy.framework.core.spi.ServiceComparator;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 import run.soeasy.framework.core.transform.Transformer;
 import run.soeasy.framework.core.type.InstanceFactory;
 import run.soeasy.framework.core.type.InstanceFactorySupporteds;

@@ -12,8 +12,8 @@ import lombok.NonNull;
 import run.soeasy.framework.core.domain.KeyValue;
 import run.soeasy.framework.core.exchange.KeyValueRegistry;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Mapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Mapping;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 多值映射接口，定义K→List&lt;V&gt;类型的多值映射能力，接口层保障操作的原子性。

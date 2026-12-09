@@ -3,7 +3,7 @@ package run.soeasy.framework.core.mapping;
 import lombok.NonNull;
 import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * 映射工厂函数式接口，用于根据源对象和目标类型动态创建类型安全的映射实例。

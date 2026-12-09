@@ -11,7 +11,7 @@ import lombok.Setter;
 import lombok.ToString;
 import run.soeasy.framework.core.mapping.property.PropertyDescriptor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 可执行元素参数模板实现类，实现{@link PropertyMapping}接口，

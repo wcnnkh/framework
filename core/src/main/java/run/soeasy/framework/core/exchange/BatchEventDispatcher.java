@@ -2,10 +2,9 @@ package run.soeasy.framework.core.exchange;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 
-
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
-import run.soeasy.framework.core.streaming.function.Filter;
+import run.soeasy.framework.core.function.Filter;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 批量事件分发器，支持一次性处理和分发多个事件对象。
@@ -29,10 +28,10 @@ import run.soeasy.framework.core.streaming.function.Filter;
  * @see BatchListenableChannel
  * @see Streamable
  */
-public class BatchEventDispatcher<T> extends EventDispatcher<Streamable<T>> implements BatchListenableChannel<T> {
+public class BatchEventDispatcher<T> extends EventDispatcher<Streamable<T>> implements BatchDispatcher<T> {
 
 	/** 单事件通道适配器，用于将批量事件转换为单事件处理 */
-	private final FakeSingleListenableChannel<T, ListenableChannel<Streamable<T>>> single = () -> this;
+	private final FakeSingleDispatcher<T, Dispatcher<Streamable<T>>> single = () -> this;
 
 	/**
 	 * 无参构造函数，使用默认配置
@@ -64,7 +63,7 @@ public class BatchEventDispatcher<T> extends EventDispatcher<Streamable<T>> impl
 	 * @return 单事件通道适配器
 	 */
 	@Override
-	public ListenableChannel<T> single() {
+	public Dispatcher<T> single() {
 		return single;
 	}
 }

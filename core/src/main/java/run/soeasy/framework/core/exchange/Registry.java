@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.exchange;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 注册表接口 定义元素注册/取消注册和管理的标准行为 注：实现者可自主决定是否支持取消注册（deregister）、是否允许空元素注册

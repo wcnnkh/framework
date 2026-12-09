@@ -14,7 +14,7 @@ import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.collection.ArrayUtils;
 import run.soeasy.framework.core.comparator.ExecutableMatchComparator;
 import run.soeasy.framework.core.function.Chain;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 反射工具类，提供一系列简化Java反射操作的静态方法。 该类封装了反射相关的常用操作，包括类成员查找、访问权限设置、方法调用等，

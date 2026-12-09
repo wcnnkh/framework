@@ -11,8 +11,8 @@ import lombok.Setter;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.domain.KeyValue;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Mapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Mapping;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.util.ObjectUtils;
 
 /**

@@ -7,7 +7,7 @@ import java.util.function.Function;
 import lombok.NonNull;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.spi.ServiceMap;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 转换器注册表，基于树形映射实现类型到转换器的动态注册与查找，实现{@link ConditionalConverter}接口。

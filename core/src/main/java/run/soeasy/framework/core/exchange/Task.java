@@ -2,6 +2,8 @@ package run.soeasy.framework.core.exchange;
 
 import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.Function;
 
 import lombok.NonNull;
@@ -141,5 +143,21 @@ public class Task<V> extends FutureTask<V> implements ListenableTrace<V> {
 			}
 		}
 		return dispatcher.registerListener(listener);
+	}
+
+	@Override
+	public Stage<V> sync() {
+		if (isDone()) {
+			return this;
+		}
+		return ListenableTrace.super.sync();
+	}
+
+	@Override
+	public Stage<V> sync(long timeout, @NonNull TimeUnit unit) throws TimeoutException {
+		if (isDone()) {
+			return this;
+		}
+		return ListenableTrace.super.sync(timeout, unit);
 	}
 }

@@ -27,7 +27,7 @@ import run.soeasy.framework.core.mapping.property.MapMapping;
 import run.soeasy.framework.core.mapping.property.Property;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapper;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 import run.soeasy.framework.core.strings.Joiner;
 import run.soeasy.framework.core.type.ResolvableType;
 

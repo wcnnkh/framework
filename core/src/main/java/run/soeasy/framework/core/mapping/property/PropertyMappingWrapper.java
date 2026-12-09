@@ -11,8 +11,8 @@ import java.util.stream.Stream;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.domain.KeyValue;
-import run.soeasy.framework.core.streaming.MappingWrapper;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.MappingWrapper;
+import run.soeasy.framework.core.stream.Streamable;
 
 @FunctionalInterface
 public interface PropertyMappingWrapper<E extends PropertyDescriptor, W extends PropertyMapping<E>>

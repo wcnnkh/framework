@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
 import run.soeasy.framework.core.mapping.property.StreamablePropertyMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.type.ReflectionUtils;
 
 @Getter

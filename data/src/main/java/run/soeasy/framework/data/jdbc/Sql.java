@@ -5,7 +5,7 @@ import java.util.Arrays;
 
 import lombok.Data;
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.strings.StringUtils;
 import run.soeasy.framework.core.strings.TokenIndexPlaceholderReplacer;
 

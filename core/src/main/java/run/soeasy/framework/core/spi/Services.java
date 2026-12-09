@@ -5,7 +5,7 @@ import java.util.Comparator;
 import lombok.Getter;
 import lombok.NonNull;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @Getter
 public class Services<S> extends ServiceRegistry<S> implements ServiceInjector<S> {

@@ -6,7 +6,7 @@ import java.math.RoundingMode;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.math.NumberUtils;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 框架统一数值处理抽象基类，整合 Java 原生 {@link Number} 接口的类型转换能力与自定义 {@link Version} 接口的版本比较能力，

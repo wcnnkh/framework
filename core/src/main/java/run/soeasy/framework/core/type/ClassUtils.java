@@ -16,10 +16,10 @@ import java.util.Set;
 import lombok.NonNull;
 import lombok.experimental.UtilityClass;
 import run.soeasy.framework.core.collection.ArrayUtils;
-import run.soeasy.framework.core.page.CursorPaging;
-import run.soeasy.framework.core.page.CursorSlice;
-import run.soeasy.framework.core.page.Paging;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.CursorPaging;
+import run.soeasy.framework.core.stream.CursorSlice;
+import run.soeasy.framework.core.stream.Paging;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 类工具类，提供一系列处理Java类和类型的静态方法。 该类封装了类加载、类型检查、类型转换、类信息获取等功能，

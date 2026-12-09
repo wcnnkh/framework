@@ -4,8 +4,8 @@ import java.util.Map;
 import java.util.function.BinaryOperator;
 import java.util.function.Supplier;
 
-import run.soeasy.framework.core.streaming.MappedMapping;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.MappedMapping;
+import run.soeasy.framework.core.stream.Streamable;
 
 public class MappedPropertyMapping<E extends PropertyDescriptor, W extends PropertyMapping<E>>
 		extends MappedMapping<String, E, W> implements PropertyMapping<E> {

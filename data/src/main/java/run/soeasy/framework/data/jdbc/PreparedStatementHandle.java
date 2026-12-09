@@ -9,7 +9,7 @@ import lombok.NonNull;
 import run.soeasy.framework.core.collection.CollectionUtils;
 import run.soeasy.framework.core.function.Chain;
 import run.soeasy.framework.core.function.Handler;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 public interface PreparedStatementHandle<T extends PreparedStatement> extends StatementHandle<T> {
 

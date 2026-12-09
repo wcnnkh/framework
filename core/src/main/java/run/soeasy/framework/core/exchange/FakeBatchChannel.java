@@ -2,7 +2,7 @@ package run.soeasy.framework.core.exchange;
 
 import java.util.concurrent.TimeUnit;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @FunctionalInterface
 interface FakeBatchChannel<T, W extends Channel<T>> extends BatchChannel<T>, FakeBatchPublisher<T, W> {

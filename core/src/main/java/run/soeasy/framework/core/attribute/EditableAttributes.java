@@ -1,6 +1,6 @@
 package run.soeasy.framework.core.attribute;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 可编辑属性接口，扩展Attributes接口，支持属性的修改操作。

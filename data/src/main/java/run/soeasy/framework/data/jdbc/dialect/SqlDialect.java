@@ -1,19 +1,25 @@
 package run.soeasy.framework.data.jdbc.dialect;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.mapping.property.PropertyAccessor;
-import run.soeasy.framework.core.mapping.property.PropertyDescriptor;
+import run.soeasy.framework.core.convert.value.AccessibleDescriptor;
+import run.soeasy.framework.core.convert.value.TypedValueAccessor;
+import run.soeasy.framework.data.DataDescriptor;
+import run.soeasy.framework.data.FieldDescriptor;
 import run.soeasy.framework.data.jdbc.Sql;
-import run.soeasy.framework.data.orm.EntityDescriptor;
 
 public interface SqlDialect {
-	<E extends PropertyDescriptor> Sql toQueryAllSql(@NonNull EntityDescriptor<E> entityDescriptor);
+	<E extends AccessibleDescriptor, F extends FieldDescriptor<E>> Sql toQueryAllSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor);
 
-	<E extends PropertyAccessor> Sql toDeleteSql(@NonNull EntityDescriptor<E> entityDescriptor);
+	<E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toDeleteSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor);
 
-	<E extends PropertyAccessor> Sql toInsertSql(@NonNull EntityDescriptor<E> entityDescriptor);
+	<E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toInsertSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor);
 
-	<E extends PropertyAccessor> Sql toQuerySql(@NonNull EntityDescriptor<E> entityDescriptor);
+	<E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toQuerySql(
+			@NonNull DataDescriptor<E, F> dataDescriptor);
 
-	<E extends PropertyAccessor> Sql toUpdateSql(@NonNull EntityDescriptor<E> entityDescriptor);
+	<E extends TypedValueAccessor, F extends FieldDescriptor<E>> Sql toUpdateSql(
+			@NonNull DataDescriptor<E, F> dataDescriptor);
 }

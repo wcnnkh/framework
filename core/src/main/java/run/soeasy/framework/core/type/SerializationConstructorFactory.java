@@ -5,7 +5,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 /**
  * 使用反射工厂创建序列化构造器的工厂类。 该工厂通过sun.reflect.ReflectionFactory创建特殊的构造器，

@@ -1,7 +1,7 @@
 package run.soeasy.framework.core.exchange;
 
 import run.soeasy.framework.core.domain.Wrapper;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @FunctionalInterface
 interface FakeBatchPublisher<T, W extends Publisher<T>> extends BatchPublisher<T>, Wrapper<W> {

@@ -2,7 +2,7 @@ package run.soeasy.framework.core.exchange;
 
 import java.util.concurrent.TimeUnit;
 
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @FunctionalInterface
 interface FakeSingleChannel<T, W extends Channel<Streamable<T>>> extends Channel<T>, FakeSinglePublisher<T, W> {

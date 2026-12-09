@@ -2,7 +2,7 @@ package run.soeasy.framework.messaging;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.exchange.KeyValueRegistry;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.strings.StringUtils;
 
 /**

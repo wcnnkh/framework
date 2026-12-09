@@ -7,7 +7,7 @@ import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.spi.ServiceMap;
 import run.soeasy.framework.core.spi.TypeServiceMap;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * 映射提供者，管理多个映射工厂并根据目标类型动态选择合适的工厂创建映射实例。

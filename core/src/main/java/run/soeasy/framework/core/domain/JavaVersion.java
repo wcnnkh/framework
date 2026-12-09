@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Objects;
 
 import lombok.NonNull;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.strings.StringUtils;
 
 /**

@@ -6,7 +6,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.convert.TypeDescriptor;
 import run.soeasy.framework.core.mapping.property.PropertyDescriptor;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 
 @RequiredArgsConstructor
 final class EntityResolverChain implements EntityResolver {

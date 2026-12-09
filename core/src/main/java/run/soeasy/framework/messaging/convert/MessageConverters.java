@@ -11,7 +11,7 @@ import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.logging.Logger;
 import run.soeasy.framework.core.logging.LoggerManager;
 import run.soeasy.framework.core.spi.ConfigurableServices;
-import run.soeasy.framework.core.streaming.Streamable;
+import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.io.mime.MimeType;
 import run.soeasy.framework.messaging.InputMessage;
 import run.soeasy.framework.messaging.MediaType;

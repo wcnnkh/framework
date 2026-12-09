@@ -3,7 +3,7 @@ package run.soeasy.framework.core.mapping;
 import lombok.NonNull;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * 映射过滤器函数式接口，用于在映射过程中对上下文和映射器进行条件过滤或增强处理。

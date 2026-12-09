@@ -6,7 +6,7 @@ import lombok.Setter;
 import run.soeasy.framework.core.convert.Converter;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.exchange.Signal;
-import run.soeasy.framework.core.streaming.Mapping;
+import run.soeasy.framework.core.stream.Mapping;
 
 /**
  * 值映射器，实现{@link Mapper}接口，负责将源值转换并映射到目标位置。
