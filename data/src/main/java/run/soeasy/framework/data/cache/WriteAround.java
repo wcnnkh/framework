@@ -1,4 +1,4 @@
-package run.soeasy.framework.data.policy;
+package run.soeasy.framework.data.cache;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.concurrent.locks.LockFactory;

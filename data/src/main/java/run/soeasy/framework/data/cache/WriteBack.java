@@ -1,4 +1,4 @@
-package run.soeasy.framework.data.policy;
+package run.soeasy.framework.data.cache;
 
 import java.util.function.Function;
 

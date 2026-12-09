@@ -1,4 +1,4 @@
-package run.soeasy.framework.data.policy;
+package run.soeasy.framework.data.cache;
 
 import lombok.Data;
 import run.soeasy.framework.core.convert.value.TypedValueAccessor;
