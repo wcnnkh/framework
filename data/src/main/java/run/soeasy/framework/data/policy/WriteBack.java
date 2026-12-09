@@ -21,18 +21,24 @@ public class WriteBack<W extends Store> extends StoreNode<W> {
 		super(source, parent);
 		this.dispatcher = dispatcher;
 		dispatcher.registerListener((message) -> {
+			Signal signal;
 			switch (message.getType()) {
 			case UPDATE:
-				getParent().update(message.getBody());
+				signal = getParent().update(message.getBody());
 				break;
 			case INSERT:
-				getParent().insert(message.getBody());
+				signal = getParent().insert(message.getBody());
 				break;
 			case DELETE:
-				getParent().delete(message.getBody());
+				signal = getParent().delete(message.getBody());
 				break;
 			default:
+				signal = Signal.failure();
 				break;
+			}
+
+			if (!signal.sync().isSuccess()) {
+				throw new RuntimeException("WriteBack 底层源回写执行失败, signal:" + signal, signal.listenable().cause());
 			}
 		});
 	}
