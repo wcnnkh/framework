@@ -97,7 +97,7 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 				return getParent().query(dataDescriptor);
 			}
 
-			Lock lock = lockFactory.getLock(keyOptional.get());
+			Lock lock = lockFactory.getLock(getClass().getSimpleName() + ":" + keyOptional.get());
 			try {
 				lock.lock();
 				resultSet = getSource().query(dataDescriptor);
