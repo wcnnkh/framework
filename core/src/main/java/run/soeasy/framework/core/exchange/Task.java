@@ -7,6 +7,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.Function;
 
 import lombok.NonNull;
+import run.soeasy.framework.core.function.Action;
 
 public class Task<V> extends FutureTask<V> implements ListenableTrace<V> {
 	private final Function<? super V, ? extends Signal> rollback;
@@ -15,22 +16,24 @@ public class Task<V> extends FutureTask<V> implements ListenableTrace<V> {
 	private volatile DisposableDispatcher<Trace<V>> successDispatcher;
 	private volatile DisposableDispatcher<Trace<V>> failureDispatcher;
 
-	public Task(Callable<V> callable) {
+	public Task(@NonNull Callable<V> callable) {
 		this(callable, null);
 	}
 
-	public Task(Callable<V> callable, Function<? super V, ? extends Signal> rollback) {
+	public Task(@NonNull Callable<V> callable, Function<? super V, ? extends Signal> rollback) {
 		super(callable);
 		this.rollback = rollback;
 	}
 
-	public Task(Runnable runnable) {
-		this(runnable, null, null);
+	public Task(@NonNull Action<? extends Exception> action) {
+		this(action, null, null);
 	}
 
-	public Task(Runnable runnable, V result, Function<? super V, ? extends Signal> rollback) {
-		super(runnable, result);
-		this.rollback = rollback;
+	public Task(@NonNull Action<? extends Exception> action, V result, Function<? super V, ? extends Signal> rollback) {
+		this(() -> {
+			action.run();
+			return result;
+		}, rollback);
 	}
 
 	@Override

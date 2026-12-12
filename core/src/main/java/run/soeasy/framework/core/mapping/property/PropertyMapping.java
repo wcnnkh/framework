@@ -118,43 +118,6 @@ public interface PropertyMapping<E extends PropertyDescriptor> extends Mapping<S
 		return new MultiMappedPropertyMapping<>(this, mapFactory, collectionFactory);
 	}
 
-	/**
-	 * 宽松获取唯一属性描述符（区别于{@link Streamable#getUnique()}的严格抛异常模式）。
-	 * <p>
-	 * 自动适配两种key类型，统一返回{@link Optional}：
-	 * <ul>
-	 * <li><b>Number类型</b>：通过{@link NumberUtils#toInteger(Number)}转为整数索引，调用{@link Streamable#at(int)}按索引获取，
-	 * 索引越界/无元素返回{@link Optional#empty()}；</li>
-	 * <li><b>String类型</b>：按属性名匹配，调用{@link #getValues(Object)}后通过{@link Streamable#unique()}获取唯一元素，
-	 * 无匹配/多匹配返回{@link Optional#empty()}；</li>
-	 * <li><b>其他类型</b>：直接返回{@link Optional#empty()}。</li>
-	 * </ul>
-	 *
-	 * <h3>异常说明</h3>
-	 * <ul>
-	 * <li>{@link NumberUtils#toInteger(Number)}会在传入非整数（如Double.NaN）、数值溢出（如Long.MAX_VALUE+1）时抛异常，
-	 * 需调用方保证Number类型的合法性；</li>
-	 * <li>属性名匹配时，若存在多个匹配项，不会抛{@link run.soeasy.framework.core.stream.NoUniqueElementException}，
-	 * 直接返回{@link Optional#empty()}。</li>
-	 * </ul>
-	 *
-	 * @param key 索引（Number）或属性名（String），非null
-	 * @return 唯一属性描述符的{@link Optional}&lt;E&gt;，无匹配/多匹配/不支持的key类型返回{@link Optional#empty()}
-	 * @throws IllegalArgumentException 若Number类型无法转为合法整数（如数值溢出）
-	 * @see NumberUtils#toInteger(Number)
-	 * @see Streamable#at(int)
-	 * @see Streamable#unique()
-	 * @see #getValues(Object)
-	 */
-	default Optional<E> findProperty(@NonNull Object key) {
-		if (key instanceof Number) {
-			return findAt(NumberUtils.toInteger((Number) key)).map(KeyValue::getValue);
-		} else if (key instanceof String) {
-			return getValues((String) key).findUnique();
-		}
-		return Optional.empty();
-	}
-
 	@Override
 	default PropertyMapping<E> reload() {
 		return this;

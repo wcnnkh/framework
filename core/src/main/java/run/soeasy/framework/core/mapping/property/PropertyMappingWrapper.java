@@ -3,7 +3,6 @@ package run.soeasy.framework.core.mapping.property;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -72,11 +71,6 @@ public interface PropertyMappingWrapper<E extends PropertyDescriptor, W extends 
 	default PropertyMapping<E> toMultiMapped(@NonNull Supplier<Map<String, Collection<E>>> mapFactory,
 			@NonNull Supplier<Collection<E>> collectionFactory) {
 		return getSource().toMultiMapped(mapFactory, collectionFactory);
-	}
-	
-	@Override
-	default Optional<E> findProperty(@NonNull Object key) {
-		return getSource().findProperty(key);
 	}
 	
 	@Override

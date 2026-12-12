@@ -1,6 +1,5 @@
 package run.soeasy.framework.data.cache;
 
-import java.util.Optional;
 import java.util.concurrent.locks.Lock;
 
 import lombok.NonNull;
@@ -20,19 +19,22 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 	private final boolean writeCacheOnMutate;
 	private final LockFactory lockFactory;
 	private final DataKeyResolver dataKeyResolver;
+	private final boolean cacheAside;
 	private final boolean cacheMissSentinel;
 
-	public CacheAside(@NonNull W source, @NonNull W parent, boolean writeCacheOnMutate) {
+	public CacheAside(@NonNull W source, @NonNull W parent, boolean cacheAside, boolean writeCacheOnMutate) {
 		super(source, parent);
 		this.writeCacheOnMutate = writeCacheOnMutate;
+		this.cacheAside = cacheAside;
 		this.lockFactory = null;
 		this.dataKeyResolver = null;
 		this.cacheMissSentinel = false;
 	}
 
-	public CacheAside(@NonNull W source, @NonNull W parent, boolean writeCacheOnMutate,
+	public CacheAside(@NonNull W source, @NonNull W parent, boolean cacheAside, boolean writeCacheOnMutate,
 			@NonNull LockFactory lockFactory, @NonNull DataKeyResolver dataKeyResolver, boolean cacheMissSentinel) {
 		super(source, parent);
+		this.cacheAside = cacheAside;
 		this.writeCacheOnMutate = writeCacheOnMutate;
 		this.lockFactory = lockFactory;
 		this.dataKeyResolver = dataKeyResolver;
@@ -92,12 +94,11 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 			@NonNull DataDescriptor<T, E> dataDescriptor) {
 		DataResult<PropertyMapping<PropertyAccessor>> resultSet = super.query(dataDescriptor);
 		if (lockFactory != null && dataKeyResolver != null && !resultSet.hasPayload()) {
-			Optional<String> keyOptional = dataKeyResolver.resolveKey(dataDescriptor);
-			if (!keyOptional.isPresent()) {
+			if (!cacheAside) {
 				return getParent().query(dataDescriptor);
 			}
-
-			Lock lock = lockFactory.getLock(getClass().getSimpleName() + ":" + keyOptional.get());
+			Lock lock = lockFactory.getLock(getClass().getSimpleName() + ":"
+					+ dataKeyResolver.resolveRegion(dataDescriptor) + dataKeyResolver.resolveKey(dataDescriptor));
 			try {
 				lock.lock();
 				resultSet = getSource().query(dataDescriptor);

@@ -6,12 +6,12 @@ import run.soeasy.framework.data.Store;
 
 public class WriteAround<W extends Store> extends CacheAside<W> {
 
-	public WriteAround(@NonNull W source, @NonNull W parent) {
-		super(source, parent, false);
+	public WriteAround(@NonNull W source, @NonNull W parent, boolean cacheAside) {
+		super(source, parent, cacheAside, false);
 	}
 
-	public WriteAround(@NonNull W source, @NonNull W parent, @NonNull LockFactory lockFactory,
+	public WriteAround(@NonNull W source, @NonNull W parent, boolean cacheAside, @NonNull LockFactory lockFactory,
 			@NonNull DataKeyResolver dataKeyResolver, boolean cacheMissSentinel) {
-		super(source, parent, false, lockFactory, dataKeyResolver, cacheMissSentinel);
+		super(source, parent, cacheAside, false, lockFactory, dataKeyResolver, cacheMissSentinel);
 	}
 }

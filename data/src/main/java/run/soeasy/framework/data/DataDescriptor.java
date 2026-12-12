@@ -15,7 +15,7 @@ public interface DataDescriptor<A extends AccessibleDescriptor, F extends FieldD
 	Streamable<String> getAlias();
 
 	Streamable<F> getFields();
-
+	
 	default <T extends AccessibleDescriptor, R extends FieldDescriptor<T>> DataDescriptor<T, R> map(
 			@NonNull Function<? super F, ? extends R> mapper) {
 		return new DataDescriptor<T, R>() {
@@ -62,9 +62,9 @@ public interface DataDescriptor<A extends AccessibleDescriptor, F extends FieldD
 			@NonNull PropertyMapping<T> propertyMapping) {
 		return transform((fields) -> {
 			return fields.filter((field) -> {
-				return propertyMapping.findProperty(field.getName()).isPresent();
+				return propertyMapping.getValues(field.getName()).findUnique().isPresent();
 			}).map((field) -> {
-				return field.map((source) -> propertyMapping.findProperty(field.getName()).get());
+				return field.map((source) -> propertyMapping.getValues(field.getName()).getFirst());
 			});
 		});
 	}
