@@ -36,9 +36,9 @@ class MappedBucket<A, B, K, V, W extends Bucket<A, B>> implements Bucket<K, V> {
 	}
 
 	@Override
-	public V query(@NonNull K key) {
+	public V get(@NonNull K key) {
 		A targetKey = keyMapper.encode(key);
-		B targetValue = source.query(targetKey);
+		B targetValue = source.get(targetKey);
 		return valueMapper.decode(targetValue);
 	}
 
@@ -89,9 +89,9 @@ class MappedBucket<A, B, K, V, W extends Bucket<A, B>> implements Bucket<K, V> {
 	}
 
 	@Override
-	public Mapping<K, V> batchQuery(@NonNull Streamable<K> keys) {
+	public Mapping<K, V> gets(@NonNull Streamable<K> keys) {
 		Streamable<A> targetKeys = keys.map(keyMapper::encode);
-		Mapping<A, B> mapping = source.batchQuery(targetKeys);
+		Mapping<A, B> mapping = source.gets(targetKeys);
 		return mapping.map(
 				(keyValue) -> KeyValue.of(keyMapper.decode(keyValue.getKey()), valueMapper.decode(keyValue.getValue())))
 				.toMapping(Function.identity());

@@ -10,16 +10,17 @@ import run.soeasy.framework.core.stream.Mapping;
 import run.soeasy.framework.core.stream.Streamable;
 
 public interface Bucket<K, V> {
+	static <K, V> Bucket<K, V> flattened(@NonNull Bucket<K, Bucket<K, V>> regionBucket,
+			@NonNull RegionRule<K> regionRule) {
+		return new SimulateBucket<>(regionBucket, regionRule);
+	}
+
 	default Signal batchDelete(@NonNull Streamable<K> keys) {
 		return Signal.batch(keys.map(this::delete));
 	}
 
 	default Signal batchInsert(@NonNull Streamable<KeyValue<K, V>> keyValues) {
 		return Signal.batch(keyValues.map((keyValue) -> this.insert(keyValue.getKey(), keyValue.getValue())));
-	}
-
-	default Mapping<K, V> batchQuery(@NonNull Streamable<K> keys) {
-		return keys.map((key) -> KeyValue.of(key, query(key))).toMapping(Function.identity());
 	}
 
 	default Signal batchUpdate(@NonNull Streamable<KeyValue<K, V>> keyValues) {
@@ -34,25 +35,29 @@ public interface Bucket<K, V> {
 
 	boolean exists(@NonNull K key);
 
-	Signal insert(@NonNull K key, @NonNull V value);
+	V get(@NonNull K key);
 
-	V query(@NonNull K key);
-
-	Streamable<K> keys();
-
-	default Mapping<K, V> queryAll() {
-		return keys().map((e) -> KeyValue.of(e, query(e))).toMapping(Function.identity());
+	default Mapping<K, V> gets(@NonNull Streamable<K> keys) {
+		return keys.map((key) -> KeyValue.of(key, get(key))).toMapping(Function.identity());
 	}
 
-	Signal update(@NonNull K key, @NonNull V value);
+	Signal insert(@NonNull K key, @NonNull V value);
 
-	Signal upsert(@NonNull K key, @NonNull V value);
+	Streamable<K> keys();
 
 	default <X, Y> Bucket<X, Y> map(@NonNull Codec<X, K> keyMapper, @NonNull Codec<Y, V> valueMapper) {
 		return new MappedBucket<>(this, keyMapper, valueMapper);
 	}
 
+	default Mapping<K, V> queryAll() {
+		return keys().map((e) -> KeyValue.of(e, get(e))).toMapping(Function.identity());
+	}
+
 	default RegionBucket<K, K, V> region(@NonNull RegionRule<K> regionRule) {
 		return new SimulateRegionBucket<>(this, regionRule);
 	}
+
+	Signal update(@NonNull K key, @NonNull V value);
+
+	Signal upsert(@NonNull K key, @NonNull V value);
 }

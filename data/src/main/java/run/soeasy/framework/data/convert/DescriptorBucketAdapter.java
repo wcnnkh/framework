@@ -15,7 +15,7 @@ import run.soeasy.framework.data.FieldDescriptor;
 
 @SuppressWarnings("unchecked")
 @RequiredArgsConstructor
-public class DataBucket<K, V, A extends TypedValueAccessor, F extends FieldDescriptor<A>> implements Bucket<K, V> {
+public class DescriptorBucketAdapter<K, V, A extends TypedValueAccessor, F extends FieldDescriptor<A>> implements Bucket<K, V> {
 	@NonNull
 	private final TypeDescriptor keyTypeDescriptor;
 	@NonNull
@@ -53,7 +53,7 @@ public class DataBucket<K, V, A extends TypedValueAccessor, F extends FieldDescr
 	}
 
 	@Override
-	public V query(@NonNull K key) {
+	public V get(@NonNull K key) {
 		return findField(key).map((field) -> {
 			TypeDescriptor dataTypeDescriptor = field.getSource().getRequiredTypeDescriptor();
 			return (V) converter.convert(field.getSource().get(), valueTypeDescriptor, dataTypeDescriptor);

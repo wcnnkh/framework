@@ -17,7 +17,7 @@ class SimulateRegionBucket<K, V, W extends Bucket<K, V>> implements RegionBucket
 	protected final RegionRule<K> regionRule;
 
 	@Override
-	public @NonNull Bucket<K, V> query(@NonNull K regionKey) {
+	public @NonNull Bucket<K, V> get(@NonNull K regionKey) {
 		// 永远返回轻量分区视图，非空
 		return new RegionViewBucket<>(regionKey, underlying, regionRule);
 	}

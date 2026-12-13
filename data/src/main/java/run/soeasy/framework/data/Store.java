@@ -35,10 +35,10 @@ public interface Store {
 	<T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal insert(
 			@NonNull DataDescriptor<T, E> dataDescriptor);
 
-	<T extends TypedValueAccessor, E extends FieldDescriptor<T>> DataResult<PropertyMapping<PropertyAccessor>> query(
+	<T extends TypedValueAccessor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> query(
 			@NonNull DataDescriptor<T, E> dataDescriptor);
 
-	<T extends AccessibleDescriptor, E extends FieldDescriptor<T>> DataResult<PropertyMapping<PropertyAccessor>> queryAll(
+	<T extends AccessibleDescriptor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> queryAll(
 			@NonNull DataDescriptor<T, E> dataDescriptor);
 
 	<T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal update(

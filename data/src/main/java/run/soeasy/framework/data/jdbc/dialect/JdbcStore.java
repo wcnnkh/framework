@@ -17,7 +17,6 @@ import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
 import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.data.DataDescriptor;
-import run.soeasy.framework.data.DataResult;
 import run.soeasy.framework.data.FieldDescriptor;
 import run.soeasy.framework.data.Store;
 import run.soeasy.framework.data.jdbc.JdbcUtils;
@@ -44,14 +43,12 @@ public class JdbcStore implements Store {
 		return executeUpdate(sql);
 	}
 
-	protected DataResult<PropertyMapping<PropertyAccessor>> executeQuery(@NonNull Sql sql) {
+	protected Streamable<PropertyMapping<PropertyAccessor>> executeQuery(@NonNull Sql sql) {
 		if (logger.isTraceEnabled()) {
 			logger.trace(sql.toString());
 		}
-		Streamable<PropertyMapping<PropertyAccessor>> elements = sqlExecutor.query(sql,
-				(resultSet) -> new MapMapping(JdbcUtils.getRowValueMap(resultSet),
-						TypeDescriptor.map(Map.class, String.class, Object.class)));
-		return elements.isEmpty() ? DataResult.miss() : DataResult.of(elements);
+		return sqlExecutor.query(sql, (resultSet) -> new MapMapping(JdbcUtils.getRowValueMap(resultSet),
+				TypeDescriptor.map(Map.class, String.class, Object.class)));
 	}
 
 	protected Signal executeUpdate(Sql sql) {
@@ -73,14 +70,14 @@ public class JdbcStore implements Store {
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> DataResult<PropertyMapping<PropertyAccessor>> query(
+	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> query(
 			@NonNull DataDescriptor<T, E> dataDescriptor) {
 		Sql sql = sqlDialect.toQuerySql(dataDescriptor);
 		return executeQuery(sql);
 	}
 
 	@Override
-	public <T extends AccessibleDescriptor, E extends FieldDescriptor<T>> DataResult<PropertyMapping<PropertyAccessor>> queryAll(
+	public <T extends AccessibleDescriptor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> queryAll(
 			@NonNull DataDescriptor<T, E> dataDescriptor) {
 		Sql sql = sqlDialect.toQueryAllSql(dataDescriptor);
 		return executeQuery(sql);

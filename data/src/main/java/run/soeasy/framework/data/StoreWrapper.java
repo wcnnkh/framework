@@ -24,13 +24,13 @@ public interface StoreWrapper<W extends Store> extends Store, Wrapper<W> {
 	}
 
 	@Override
-	default <T extends TypedValueAccessor, E extends FieldDescriptor<T>> DataResult<PropertyMapping<PropertyAccessor>> query(
+	default <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> query(
 			@NonNull DataDescriptor<T, E> dataDescriptor) {
 		return getSource().query(dataDescriptor);
 	}
 
 	@Override
-	default <T extends AccessibleDescriptor, E extends FieldDescriptor<T>> DataResult<PropertyMapping<PropertyAccessor>> queryAll(
+	default <T extends AccessibleDescriptor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> queryAll(
 			@NonNull DataDescriptor<T, E> dataDescriptor) {
 		return getSource().queryAll(dataDescriptor);
 	}

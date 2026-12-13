@@ -55,7 +55,7 @@ public class BucketPropertyAccessor<K, V, A extends AccessibleDescriptor> implem
 	@SuppressWarnings("unchecked")
 	@Override
 	public V get() {
-		Object value = bucket.query(getKey());
+		Object value = bucket.get(getKey());
 		if (value == null) {
 			return null;
 		}

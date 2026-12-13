@@ -31,8 +31,8 @@ public interface BucketWrapper<K, V, W extends Bucket<K, V>> extends Bucket<K, V
 	}
 
 	@Override
-	default V query(@NonNull K key) {
-		return getSource().query(key);
+	default V get(@NonNull K key) {
+		return getSource().get(key);
 	}
 
 	@Override
@@ -56,8 +56,8 @@ public interface BucketWrapper<K, V, W extends Bucket<K, V>> extends Bucket<K, V
 	}
 
 	@Override
-	default Mapping<K, V> batchQuery(@NonNull Streamable<K> keys) {
-		return getSource().batchQuery(keys);
+	default Mapping<K, V> gets(@NonNull Streamable<K> keys) {
+		return getSource().gets(keys);
 	}
 
 	@Override

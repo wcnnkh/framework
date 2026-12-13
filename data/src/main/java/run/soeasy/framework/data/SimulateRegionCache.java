@@ -10,7 +10,7 @@ public class SimulateRegionCache<K, V, W extends Cache<K, V>> extends SimulateRe
 	}
 
 	@Override
-	public @NonNull Cache<K, V> query(@NonNull K regionKey) {
+	public @NonNull Cache<K, V> get(@NonNull K regionKey) {
 		return new RegionViewCache<>(regionKey, underlying, regionRule);
 	}
 }

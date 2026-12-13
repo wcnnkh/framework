@@ -10,7 +10,6 @@ import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
 import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.data.DataDescriptor;
-import run.soeasy.framework.data.DataResult;
 import run.soeasy.framework.data.FieldDescriptor;
 import run.soeasy.framework.data.Store;
 import run.soeasy.framework.data.StoreNode;
@@ -90,10 +89,10 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> DataResult<PropertyMapping<PropertyAccessor>> query(
+	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> query(
 			@NonNull DataDescriptor<T, E> dataDescriptor) {
-		DataResult<PropertyMapping<PropertyAccessor>> resultSet = super.query(dataDescriptor);
-		if (lockFactory != null && dataKeyResolver != null && !resultSet.hasPayload()) {
+		Streamable<PropertyMapping<PropertyAccessor>> resultSet = super.query(dataDescriptor);
+		if (lockFactory != null && dataKeyResolver != null && resultSet.isEmpty()) {
 			if (!cacheAside) {
 				return getParent().query(dataDescriptor);
 			}
@@ -102,17 +101,17 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 			try {
 				lock.lock();
 				resultSet = getSource().query(dataDescriptor);
-				if (!resultSet.hasPayload()) {
+				if (resultSet.isEmpty()) {
 					resultSet = getParent().query(dataDescriptor);
-					if (resultSet.hasPayload()) {
-						Streamable<DataDescriptor<PropertyAccessor, FieldDescriptor<PropertyAccessor>>> cache = resultSet
-								.map((properties) -> dataDescriptor.bindProperties(properties));
-						getSource().batchInsert(cache);
-					} else {
+					if (resultSet.isEmpty()) {
 						if (cacheMissSentinel) {
 							// 保存空数据
 							getSource().insert(new AbsentDataDescriptor<>(dataDescriptor));
 						}
+					} else {
+						Streamable<DataDescriptor<PropertyAccessor, FieldDescriptor<PropertyAccessor>>> cache = resultSet
+								.map((properties) -> dataDescriptor.bindProperties(properties));
+						getSource().batchInsert(cache);
 					}
 				}
 			} finally {

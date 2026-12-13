@@ -16,8 +16,8 @@ class RegionViewBucket<K, V, W extends Bucket<K, V>> implements Bucket<K, V> {
 	}
 
 	@Override
-	public V query(@NonNull K key) {
-		return underlying.query(composeKey(key));
+	public V get(@NonNull K key) {
+		return underlying.get(composeKey(key));
 	}
 
 	@Override

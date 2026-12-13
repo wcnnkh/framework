@@ -15,7 +15,7 @@ public interface DataDescriptor<A extends AccessibleDescriptor, F extends FieldD
 	Streamable<String> getAlias();
 
 	Streamable<F> getFields();
-	
+
 	default <T extends AccessibleDescriptor, R extends FieldDescriptor<T>> DataDescriptor<T, R> map(
 			@NonNull Function<? super F, ? extends R> mapper) {
 		return new DataDescriptor<T, R>() {
