@@ -9,9 +9,9 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @Getter
-public class TransformedStreamable<E, T> implements Streamable<T> {
+public class TransformedStreamable<E, T, W extends Streamable<E>> implements Streamable<T> {
 	@NonNull
-	private final Streamable<E> original;
+	private final W original;
 	@NonNull
 	private final Function<? super Stream<E>, ? extends Stream<T>> mapper;
 

@@ -2,6 +2,7 @@ package run.soeasy.framework.data.cache;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.concurrent.locks.LockFactory;
+import run.soeasy.framework.data.DataKeyResolver;
 import run.soeasy.framework.data.Store;
 
 public class WriteThrough<W extends Store> extends CacheAside<W> {

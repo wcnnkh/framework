@@ -5,16 +5,17 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.convert.Converter;
 import run.soeasy.framework.core.convert.TypeDescriptor;
-import run.soeasy.framework.core.convert.value.AccessibleDescriptor;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
-import run.soeasy.framework.data.Bucket;
+import run.soeasy.framework.core.mapping.property.PropertyDescriptorWrapper;
 import run.soeasy.framework.data.FieldDescriptor;
+import run.soeasy.framework.data.kv.Bucket;
 
 @Getter
 @RequiredArgsConstructor
-public class BucketPropertyAccessor<K, V, A extends AccessibleDescriptor> implements PropertyAccessor {
+public class BucketPropertyAccessor<K, V, W extends FieldDescriptor>
+		implements PropertyAccessor, PropertyDescriptorWrapper<W> {
 	@NonNull
-	private final FieldDescriptor<A> fieldDescriptor;
+	private final W source;
 	@NonNull
 	private final Bucket<K, V> bucket;
 	@NonNull
@@ -25,31 +26,17 @@ public class BucketPropertyAccessor<K, V, A extends AccessibleDescriptor> implem
 	private final Converter converter;
 
 	private volatile K key;
+
 	@SuppressWarnings("unchecked")
 	public K getKey() {
 		if (key == null) {
 			synchronized (this) {
 				if (key == null) {
-					key = (K) converter.convert(fieldDescriptor.getName(), bucketKeyTypeDescriptor);
+					key = (K) converter.convert(source.getName(), bucketKeyTypeDescriptor);
 				}
 			}
 		}
 		return key;
-	}
-
-	@Override
-	public String getName() {
-		return fieldDescriptor.getName();
-	}
-
-	@Override
-	public TypeDescriptor getReturnTypeDescriptor() {
-		return fieldDescriptor.getSource().getReturnTypeDescriptor();
-	}
-
-	@Override
-	public TypeDescriptor getRequiredTypeDescriptor() {
-		return fieldDescriptor.getSource().getRequiredTypeDescriptor();
 	}
 
 	@SuppressWarnings("unchecked")
@@ -72,5 +59,10 @@ public class BucketPropertyAccessor<K, V, A extends AccessibleDescriptor> implem
 	@Override
 	public boolean isReadable() {
 		return bucket.exists(getKey());
+	}
+
+	@Override
+	public PropertyAccessor rename(@NonNull String name) {
+		return PropertyAccessor.super.rename(name);
 	}
 }

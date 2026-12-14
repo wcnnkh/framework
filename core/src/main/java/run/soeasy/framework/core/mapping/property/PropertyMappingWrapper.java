@@ -72,7 +72,7 @@ public interface PropertyMappingWrapper<E extends PropertyDescriptor, W extends 
 			@NonNull Supplier<Collection<E>> collectionFactory) {
 		return getSource().toMultiMapped(mapFactory, collectionFactory);
 	}
-	
+
 	@Override
 	default PropertyMapping<E> reload() {
 		return getSource().reload();

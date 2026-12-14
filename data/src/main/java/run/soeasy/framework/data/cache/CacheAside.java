@@ -4,13 +4,13 @@ import java.util.concurrent.locks.Lock;
 
 import lombok.NonNull;
 import run.soeasy.framework.core.concurrent.locks.LockFactory;
-import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
 import run.soeasy.framework.core.stream.Streamable;
-import run.soeasy.framework.data.DataDescriptor;
-import run.soeasy.framework.data.FieldDescriptor;
+import run.soeasy.framework.data.DataKeyResolver;
+import run.soeasy.framework.data.DataMapping;
+import run.soeasy.framework.data.FieldAccessor;
 import run.soeasy.framework.data.Store;
 import run.soeasy.framework.data.StoreNode;
 
@@ -41,32 +41,28 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 	}
 
 	@Override
-	public final <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal batchDelete(
-			@NonNull Streamable<DataDescriptor<T, E>> batch) {
+	public final <E extends FieldAccessor> Signal batchDelete(@NonNull Streamable<DataMapping<E>> batch) {
 		return Signal.batch(batch.map(this::delete));
 	}
 
 	@Override
-	public final <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal batchInsert(
-			@NonNull Streamable<DataDescriptor<T, E>> batch) {
+	public final <E extends FieldAccessor> Signal batchInsert(@NonNull Streamable<DataMapping<E>> batch) {
 		return Signal.batch(batch.map(this::insert));
 	}
 
 	@Override
-	public final <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> batchQuery(
-			@NonNull Streamable<DataDescriptor<T, E>> batch) {
+	public final <E extends FieldAccessor> Streamable<PropertyMapping<PropertyAccessor>> batchQuery(
+			@NonNull Streamable<DataMapping<E>> batch) {
 		return batch.flatMap((dataDescriptor) -> query(dataDescriptor).stream());
 	}
 
 	@Override
-	public final <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal batchUpdate(
-			@NonNull Streamable<DataDescriptor<T, E>> batch) {
+	public final <E extends FieldAccessor> Signal batchUpdate(@NonNull Streamable<DataMapping<E>> batch) {
 		return Signal.batch(batch.map(this::update));
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal delete(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
+	public <E extends FieldAccessor> Signal delete(@NonNull DataMapping<E> dataDescriptor) {
 		Signal signal = getParent().delete(dataDescriptor).sync();
 		if (signal.isSuccess()) {
 			getSource().delete(dataDescriptor);
@@ -75,8 +71,7 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal insert(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
+	public <E extends FieldAccessor> Signal insert(@NonNull DataMapping<E> dataDescriptor) {
 		Signal signal = getParent().insert(dataDescriptor).sync();
 		if (signal.isSuccess()) {
 			if (writeCacheOnMutate) {
@@ -89,8 +84,8 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> query(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
+	public <E extends FieldAccessor> Streamable<PropertyMapping<PropertyAccessor>> query(
+			@NonNull DataMapping<E> dataDescriptor) {
 		Streamable<PropertyMapping<PropertyAccessor>> resultSet = super.query(dataDescriptor);
 		if (lockFactory != null && dataKeyResolver != null && resultSet.isEmpty()) {
 			if (!cacheAside) {
@@ -109,8 +104,8 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 							getSource().insert(new AbsentDataDescriptor<>(dataDescriptor));
 						}
 					} else {
-						Streamable<DataDescriptor<PropertyAccessor, FieldDescriptor<PropertyAccessor>>> cache = resultSet
-								.map((properties) -> dataDescriptor.bindProperties(properties));
+						Streamable<DataMapping<FieldAccessor>> cache = resultSet
+								.map((properties) -> dataDescriptor.bindAccessor(properties));
 						getSource().batchInsert(cache);
 					}
 				}
@@ -122,8 +117,7 @@ public class CacheAside<W extends Store> extends StoreNode<W> {
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal update(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
+	public <E extends FieldAccessor> Signal update(@NonNull DataMapping<E> dataDescriptor) {
 		Signal signal = getParent().update(dataDescriptor).sync();
 		if (signal.isSuccess()) {
 			if (writeCacheOnMutate) {

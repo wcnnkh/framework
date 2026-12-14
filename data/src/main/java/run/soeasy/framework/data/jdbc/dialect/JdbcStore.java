@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.convert.TypeDescriptor;
-import run.soeasy.framework.core.convert.value.AccessibleDescriptor;
-import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.exchange.Stage;
 import run.soeasy.framework.core.logging.Logger;
@@ -16,7 +14,8 @@ import run.soeasy.framework.core.mapping.property.MapMapping;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
 import run.soeasy.framework.core.stream.Streamable;
-import run.soeasy.framework.data.DataDescriptor;
+import run.soeasy.framework.data.DataMapping;
+import run.soeasy.framework.data.FieldAccessor;
 import run.soeasy.framework.data.FieldDescriptor;
 import run.soeasy.framework.data.Store;
 import run.soeasy.framework.data.jdbc.JdbcUtils;
@@ -37,9 +36,8 @@ public class JdbcStore implements Store {
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal delete(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
-		Sql sql = sqlDialect.toDeleteSql(dataDescriptor);
+	public <E extends FieldAccessor> Signal delete(@NonNull DataMapping<E> dataMapping) {
+		Sql sql = sqlDialect.toDeleteSql(dataMapping);
 		return executeUpdate(sql);
 	}
 
@@ -63,30 +61,28 @@ public class JdbcStore implements Store {
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal insert(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
-		Sql sql = sqlDialect.toInsertSql(dataDescriptor);
+	public <E extends FieldAccessor> Signal insert(@NonNull DataMapping<E> dataMapping) {
+		Sql sql = sqlDialect.toInsertSql(dataMapping);
 		return executeUpdate(sql);
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> query(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
-		Sql sql = sqlDialect.toQuerySql(dataDescriptor);
+	public <E extends FieldAccessor> Streamable<PropertyMapping<PropertyAccessor>> query(
+			@NonNull DataMapping<E> dataMapping) {
+		Sql sql = sqlDialect.toQuerySql(dataMapping);
 		return executeQuery(sql);
 	}
 
 	@Override
-	public <T extends AccessibleDescriptor, E extends FieldDescriptor<T>> Streamable<PropertyMapping<PropertyAccessor>> queryAll(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
-		Sql sql = sqlDialect.toQueryAllSql(dataDescriptor);
+	public <E extends FieldDescriptor> Streamable<PropertyMapping<PropertyAccessor>> queryAll(
+			@NonNull DataMapping<E> dataMapping) {
+		Sql sql = sqlDialect.toQueryAllSql(dataMapping);
 		return executeQuery(sql);
 	}
 
 	@Override
-	public <T extends TypedValueAccessor, E extends FieldDescriptor<T>> Signal update(
-			@NonNull DataDescriptor<T, E> dataDescriptor) {
-		Sql sql = sqlDialect.toUpdateSql(dataDescriptor);
+	public <E extends FieldAccessor> Signal update(@NonNull DataMapping<E> dataMapping) {
+		Sql sql = sqlDialect.toUpdateSql(dataMapping);
 		return executeUpdate(sql);
 	}
 }

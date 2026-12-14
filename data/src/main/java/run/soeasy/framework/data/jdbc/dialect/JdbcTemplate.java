@@ -1,8 +1,8 @@
 package run.soeasy.framework.data.jdbc.dialect;
 
 import lombok.NonNull;
-import run.soeasy.framework.data.EntityDataMapper;
-import run.soeasy.framework.data.EntityTemplate;
+import run.soeasy.framework.data.entity.EntityDataMapper;
+import run.soeasy.framework.data.entity.EntityTemplate;
 import run.soeasy.framework.data.jdbc.SqlExecutor;
 import run.soeasy.framework.data.jdbc.convert.JdbcMapper;
 

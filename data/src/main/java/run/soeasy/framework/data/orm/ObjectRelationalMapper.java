@@ -11,22 +11,20 @@ import lombok.Getter;
 import lombok.NonNull;
 import run.soeasy.framework.beans.BeanMapper;
 import run.soeasy.framework.core.convert.TypeDescriptor;
-import run.soeasy.framework.core.convert.value.AccessibleDescriptor;
-import run.soeasy.framework.core.convert.value.TypedValueAccessor;
 import run.soeasy.framework.core.domain.KeyValue;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.mapping.MappingContext;
 import run.soeasy.framework.core.mapping.MappingFilter;
 import run.soeasy.framework.core.mapping.property.PropertyAccessor;
-import run.soeasy.framework.core.mapping.property.PropertyDescriptor;
 import run.soeasy.framework.core.mapping.property.PropertyMapping;
 import run.soeasy.framework.core.spi.Configurable;
 import run.soeasy.framework.core.spi.ServiceDiscoverer;
 import run.soeasy.framework.core.stream.Streamable;
 import run.soeasy.framework.core.strings.StringUtils;
-import run.soeasy.framework.data.DataDescriptor;
-import run.soeasy.framework.data.EntityDataMapper;
+import run.soeasy.framework.data.DataMapping;
+import run.soeasy.framework.data.FieldAccessor;
 import run.soeasy.framework.data.FieldDescriptor;
+import run.soeasy.framework.data.entity.EntityDataMapper;
 
 @Getter
 public class ObjectRelationalMapper extends BeanMapper implements Configurable, EntityDataMapper {
@@ -106,31 +104,25 @@ public class ObjectRelationalMapper extends BeanMapper implements Configurable, 
 	}
 
 	@Override
-	public DataDescriptor<AccessibleDescriptor, FieldDescriptor<AccessibleDescriptor>> toDataDescriptor(
-			@NonNull TypeDescriptor typeDescriptor) {
-		return new EntityDescriptor<>(entityResolver.getEntityName(typeDescriptor),
-				entityResolver.getEntityAlias(typeDescriptor), typeDescriptor,
+	public DataMapping<FieldDescriptor> toDataDescriptor(@NonNull TypeDescriptor typeDescriptor) {
+		return DataMapping.of(entityResolver.getEntityName(typeDescriptor),
+				entityResolver.getEntityAlias(typeDescriptor),
 				getObjectTemplate(typeDescriptor.getType()).elements()
 						.filter((property) -> !entityResolver.isExclude(typeDescriptor, property))
-						.map((property) -> toColumn(typeDescriptor, property)))
-				.map((e) -> e.map(AccessibleDescriptor.class::cast));
+						.map((property) -> FieldDescriptor.of(property, entityResolver.getColumnName(property),
+								entityResolver.isPrimaryKey(typeDescriptor, property),
+								entityResolver.getColumnAlias(property))));
 	}
 
 	@Override
-	public DataDescriptor<TypedValueAccessor, FieldDescriptor<TypedValueAccessor>> toDataDescriptor(
-			@NonNull TypeDescriptor typeDescriptor, @NonNull Object entity) {
-		return new EntityDescriptor<>(entityResolver.getEntityName(typeDescriptor),
-				entityResolver.getEntityAlias(typeDescriptor), typeDescriptor,
+	public DataMapping<FieldAccessor> toDataDescriptor(@NonNull TypeDescriptor typeDescriptor, @NonNull Object entity) {
+		return DataMapping.of(entityResolver.getEntityName(typeDescriptor),
+				entityResolver.getEntityAlias(typeDescriptor),
 				getMapping(entity, typeDescriptor).elements()
 						.filter((property) -> !entityResolver.isExclude(typeDescriptor, property))
-						.map((property) -> toColumn(typeDescriptor, property)))
-				.map((e) -> e.map(TypedValueAccessor.class::cast));
-	}
-
-	protected <T extends PropertyDescriptor> EntityFieldDescriptor<T> toColumn(@NonNull TypeDescriptor typeDescriptor,
-			T property) {
-		return new EntityFieldDescriptor<>(property, entityResolver.getColumnName(property),
-				entityResolver.isPrimaryKey(typeDescriptor, property), entityResolver.getColumnAlias(property));
+						.map((property) -> FieldAccessor.of(property, entityResolver.getColumnName(property),
+								entityResolver.isPrimaryKey(typeDescriptor, property),
+								entityResolver.getColumnAlias(property))));
 	}
 
 	@Override
