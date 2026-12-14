@@ -8,7 +8,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -244,11 +243,6 @@ public interface Signal {
 		return all(Streamable.of(elements.toList()));
 	}
 
-	static <E, T extends Signal> Signals<T> batch(@NonNull Streamable<? extends E> elements,
-			Function<? super E, ? extends T> processor) {
-		return composite(SequentialAnd.INSTANCE, elements, processor);
-	}
-
 	public static <V> Task<V> call(@NonNull Callable<V> callable) {
 		Task<V> task = new Task<V>(callable);
 		task.run();
@@ -261,34 +255,9 @@ public interface Signal {
 		return task;
 	}
 
-	static <E, T extends Signal> Signals<T> composite(@NonNull CompositePattern compositePattern,
-			@NonNull Iterable<? extends E> iterable, Function<? super E, ? extends T> processor) {
-		SignalContainer<T> signalContainer = new SignalContainer<T>(compositePattern);
-		composite(signalContainer, iterable.iterator(), processor);
-		return signalContainer;
-	}
-
-	static <E, T extends Signal> Signals<T> composite(@NonNull CompositePattern compositePattern,
-			@NonNull Streamable<? extends E> elements, Function<? super E, ? extends T> processor) {
-		SignalContainer<T> signalContainer = new SignalContainer<T>(compositePattern);
-		try (Stream<? extends E> stream = elements.stream()) {
-			composite(signalContainer, stream.iterator(), processor);
-		}
-		return signalContainer;
-	}
-
 	static <E extends Signal> Signals<E> composite(@NonNull CompositePattern compositePattern,
 			@NonNull Streamable<E> elements) {
 		return new CompositeSignals<>(compositePattern, elements);
-	}
-
-	static <E, T extends Signal> void composite(@NonNull SignalContainer<T> signalContainer,
-			@NonNull Iterator<? extends E> iterator, Function<? super E, ? extends T> processor) {
-		while (iterator.hasNext()) {
-			E element = iterator.next();
-			T signal = processor.apply(element);
-			signalContainer.register(signal);
-		}
 	}
 
 	@SuppressWarnings("unchecked")

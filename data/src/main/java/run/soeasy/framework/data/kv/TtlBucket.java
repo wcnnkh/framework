@@ -4,19 +4,22 @@ import java.util.concurrent.TimeUnit;
 
 import lombok.Getter;
 import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 import run.soeasy.framework.core.domain.KeyValue;
+import run.soeasy.framework.core.domain.Wrapped;
 import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.stream.Streamable;
 
 @Getter
-@RequiredArgsConstructor
-class TtlBucket<K, V, W extends Cache<K, V>> implements BucketWrapper<K, V, W> {
-	@NonNull
-	private final W source;
+class TtlBucket<K, V, W extends Cache<K, V>> extends Wrapped<W> implements BucketWrapper<K, V, W> {
 	private final long ttl;
 	@NonNull
 	private final TimeUnit timeUnit;
+
+	public TtlBucket(W source, long ttl, TimeUnit timeUnit) {
+		super(source);
+		this.ttl = ttl;
+		this.timeUnit = timeUnit;
+	}
 
 	@Override
 	public Signal insert(@NonNull K key, @NonNull V value) {
