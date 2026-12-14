@@ -2,6 +2,10 @@
 package run.soeasy.framework.core.collection;
 
 import java.util.Iterator;
+import java.util.Spliterator;
+import java.util.Spliterators;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
 
 /**
  * 扩展了{@link Iterator}接口，支持资源关闭的迭代器。 实现此接口的类需要在迭代器不再使用时释放相关资源，
@@ -21,4 +25,12 @@ public interface CloseableIterator<E> extends AutoCloseable, Iterator<E> {
 	 */
 	@Override
 	void close();
+
+	default Spliterator<E> spliterator() {
+		return Spliterators.spliteratorUnknownSize(this, 0);
+	}
+
+	default Stream<E> stream() {
+		return StreamSupport.stream(spliterator(), false).onClose(this::close);
+	}
 }

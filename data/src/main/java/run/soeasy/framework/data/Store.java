@@ -7,6 +7,10 @@ import run.soeasy.framework.core.mapping.property.PropertyMapping;
 import run.soeasy.framework.core.stream.Streamable;
 
 public interface Store {
+	static Store ignore() {
+		return IgnoreStore.INSTANCE;
+	}
+
 	default <E extends FieldAccessor> Signal batchDelete(@NonNull Streamable<DataMapping<E>> batch) {
 		return Signal.batch(batch.map(this::delete));
 	}

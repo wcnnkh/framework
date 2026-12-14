@@ -6,6 +6,10 @@ import run.soeasy.framework.core.exchange.Signal;
 import run.soeasy.framework.core.stream.Streamable;
 
 public interface EntityOperations {
+	static EntityOperations ignore() {
+		return IgnoreEntityOperations.INSTANCE;
+	}
+
 	default <T> Signal batchDelete(@NonNull Class<? extends T> entityClass, @NonNull Streamable<T> entities) {
 		return Signal.batch(entities.map((entity) -> delete(entityClass, entity)));
 	}

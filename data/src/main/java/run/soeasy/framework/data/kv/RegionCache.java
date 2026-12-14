@@ -11,6 +11,12 @@ public interface RegionCache<R, K, V> extends Cache<R, Bucket<K, V>>, RegionBuck
 	Cache<K, V> get(@NonNull R key);
 
 	@Override
+	Signal delete(@NonNull R key);
+
+	@Override
+	boolean exists(@NonNull R key);
+
+	@Override
 	default Signal expire(@NonNull R key, long ttl, @NonNull TimeUnit timeUnit) {
 		Cache<K, V> region = get(key);
 		Streamable<K> keys = region.keys();

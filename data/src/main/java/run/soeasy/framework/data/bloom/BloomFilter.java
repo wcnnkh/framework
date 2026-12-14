@@ -18,7 +18,7 @@ import lombok.NonNull;
  * <h3>设计特点</h3>
  * <ul>
  * <li>空间效率极高：亿级元素仅需百兆级内存，远低于精确集合的空间开销</li>
- * <li>基础版不支持元素级删除，如需删除能力请使用 {@link CountingBloomFilter}</li>
+ * <li>基础版不支持元素级删除，如需删除能力请使用 {@link RemovableBloomFilter}</li>
  * <li>继承 {@link Predicate}，无缝接入 Java 函数式生态，可直接用于条件过滤、流处理</li>
  * <li>假阳性率可通过预期插入量、可接受误差率参数配置；超出设计容量后假阳性率会显著上升</li>
  * </ul>

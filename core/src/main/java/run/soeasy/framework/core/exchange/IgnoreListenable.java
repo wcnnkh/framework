@@ -7,7 +7,7 @@ class IgnoreListenable<T> implements Listenable<T> {
 
 	@Override
 	public Signal registerListener(@NonNull Listener<T> listener) {
-		return Signal.failure();
+		return Signal.success();
 	}
 
 }
